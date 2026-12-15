@@ -17,6 +17,16 @@ import { guideOrder, guideHero, aptCode } from '../src/templates/components.mjs'
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const DIST = path.join(ROOT, 'dist');
+// BASE_PATH serves the site from a sub-folder (GitHub Pages project sites live
+// at /<repo>/). Templates write root-absolute paths; rebase() prefixes them.
+const BASE = (process.env.BASE_PATH || '').replace(/\/+$/, '').replace(/^(?=[^/])/, '/');
+// NOINDEX=1 marks a preview copy so it never competes with the live domain in search.
+const NOINDEX = process.env.NOINDEX === '1';
+const rebase = (text) => !BASE ? text : text
+  .replace(/(\s(?:href|src|action|content|data-[\w-]+)=")\/(?!\/)/g, `$1${BASE}/`)
+  .replace(/(\ssrcset="[^"]*")/g, (m) => m.replace(/(^\s*srcset="|,\s*)\/(?!\/)/g, `$1${BASE}/`))
+  .replace(/url\(\/(?!\/)/g, `url(${BASE}/`)
+  .replace(/("src":\s*")\/(?!\/)/g, `$1${BASE}/`);
 const LANGS = ['en', 'el'];
 
 loadImages();
@@ -32,7 +42,7 @@ const fontFaces = await buildFontFaces();
 const css = fontFaces + (await readFile(path.join(ROOT, 'src/assets/styles.css'), 'utf8'));
 const js = await readFile(path.join(ROOT, 'src/assets/main.js'), 'utf8');
 const hash = (s) => createHash('sha1').update(s).digest('hex').slice(0, 10);
-await writeFile(path.join(DIST, 'assets/styles.css'), minifyCss(css));
+await writeFile(path.join(DIST, 'assets/styles.css'), rebase(minifyCss(css)));
 await writeFile(path.join(DIST, 'assets/main.js'), js);
 const CSS_HASH = hash(css);
 const JS_HASH = hash(js);
@@ -143,10 +153,10 @@ for (const lang of LANGS) {
     headerTone: 'light', render: () => privacyPage(lang, ctx) });
 }
 
-const finalize = (html) => html.replace('__CSS_HASH__', CSS_HASH).replace('__JS_HASH__', JS_HASH);
+const finalize = (html) => rebase(html.replace('__CSS_HASH__', CSS_HASH).replace('__JS_HASH__', JS_HASH));
 
 for (const page of pages) {
-  const html = finalize(layout(page, page.render()));
+  const html = finalize(layout(NOINDEX ? { ...page, noindex: true } : page, page.render()));
   const file = path.join(DIST, url(page.id, page.lang), 'index.html');
   await mkdir(path.dirname(file), { recursive: true });
   await writeFile(file, html);
@@ -174,7 +184,13 @@ ${Object.keys(routes).flatMap((id) => LANGS.map((lang) => `  <url>
 </urlset>
 `;
 await writeFile(path.join(DIST, 'sitemap.xml'), sitemap);
-await writeFile(path.join(DIST, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
+await writeFile(path.join(DIST, 'robots.txt'), NOINDEX
+  ? 'User-agent: *\nDisallow: /\n'
+  : `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
+const manifest = path.join(DIST, 'site.webmanifest');
+await writeFile(manifest, rebase(await readFile(manifest, 'utf8')));
+// GitHub Pages: serve files as-is (no Jekyll processing)
+await writeFile(path.join(DIST, '.nojekyll'), '');
 
 console.log(`html: ${pages.length} pages + 2 × 404 written to dist/`);
 

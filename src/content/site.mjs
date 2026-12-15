@@ -1,7 +1,10 @@
 // Business facts, taken from the previous aegeanseasons.gr website.
 // Edit here and rebuild: every page reads from this file.
 
-export const SITE_URL = 'https://aegeanseasons.gr';
+// Public origin used for canonical URLs, hreflang, Open Graph and the sitemap.
+// Override with SITE_URL (and BASE_PATH, see scripts/build.mjs) for other hosts,
+// e.g. GitHub Pages: SITE_URL=https://iris2403.github.io/aegeanseasons
+export const SITE_URL = (process.env.SITE_URL || 'https://aegeanseasons.gr').replace(/\/$/, '');
 
 export const business = {
   name: 'Aegean Seasons',

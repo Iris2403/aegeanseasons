@@ -4,6 +4,8 @@ import { readdir, readFile, stat } from 'node:fs/promises';
 import path from 'node:path';
 
 const DIST = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../dist');
+const BASE = (process.env.BASE_PATH || '').replace(/\/+$/, '').replace(/^(?=[^/])/, '/');
+const unbase = (ref) => (BASE && (ref === BASE || ref.startsWith(BASE + '/')) ? ref.slice(BASE.length) || '/' : BASE ? null : ref);
 const exists = (p) => stat(p).then(() => true, () => false);
 
 async function walk(dir) {
@@ -41,7 +43,9 @@ for (const file of pages) {
 
   for (const ref of refs) {
     if (!ref.startsWith('/') || ref.startsWith('//')) continue;
-    const clean = ref.split(/[?#]/)[0];
+    const local = unbase(ref);
+    if (local === null) { note(`link outside BASE_PATH: ${ref}`); continue; }
+    const clean = local.split(/[?#]/)[0];
     if (checked.has(clean)) continue;
     checked.add(clean);
     const target = path.join(DIST, clean.endsWith('/') ? clean + 'index.html' : clean);
@@ -51,7 +55,7 @@ for (const file of pages) {
 
 // font files referenced from the stylesheet
 const css = await readFile(path.join(DIST, 'assets/styles.css'), 'utf8');
-for (const m of css.matchAll(/url\((\/fonts\/[^)]+)\)/g)) if (!(await exists(path.join(DIST, m[1])))) problems.push(`css: missing ${m[1]}`);
+for (const m of css.matchAll(/url\((\/[^)]*fonts\/[^)]+)\)/g)) { const f = unbase(m[1]); if (f === null || !(await exists(path.join(DIST, f)))) problems.push(`css: missing ${m[1]}`); }
 
 if (problems.length) {
   console.error(problems.join('\n'));

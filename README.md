@@ -31,6 +31,19 @@ Upload the **contents of `dist/`** to the web root. For Apache hosting, `dist/.h
 bare-domain redirects, trailing slashes, language-aware 404 pages, long-term caching and compression.
 Any static host (Netlify, Cloudflare Pages, GitHub Pages, S3) works too: serve `404.html` for missing pages.
 
+### GitHub Pages
+
+`.github/workflows/pages.yml` builds, checks and deploys the site on every push, to
+`https://<owner>.github.io/<repo>/`. One-time setup: **Settings → Pages → Build and deployment → Source:
+GitHub Actions**. That copy is built with:
+
+- `SITE_URL`: the public origin used for canonical/hreflang/Open Graph/sitemap URLs.
+- `BASE_PATH`: the sub-folder the site lives in (`/<repo>`). All internal links, images, fonts and the manifest are prefixed.
+- `NOINDEX=1`: `noindex` on every page and `Disallow: /` in robots.txt, so the preview never competes with
+  aegeanseasons.gr in search. Drop it (and `BASE_PATH`) if Pages ever serves the real domain.
+
+To try a sub-folder build locally: `SITE_URL=https://example.github.io/aegeanseasons BASE_PATH=/aegeanseasons npm run build && BASE_PATH=/aegeanseasons npm run check`.
+
 ## Where things are
 
 | What | File |
