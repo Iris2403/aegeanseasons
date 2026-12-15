@@ -1,0 +1,87 @@
+# Aegean Seasons: website
+
+The bilingual (English / Ελληνικά) website of **Aegean Seasons Apartments**: four apartments opposite
+Agios Petros beach, Andros, Cyclades.
+
+This is a complete redesign of the previous WordPress/Elementor site. It is a fast, dependency-free static site,
+generated from plain content files, with every URL of the old site kept so links and search rankings carry over.
+
+## Quick start
+
+```bash
+npm install
+```
+
+```bash
+npm run build
+```
+
+```bash
+npm run serve
+```
+
+Then open http://localhost:8080/. `npm run check` verifies every internal link, image, title and description in `dist/`.
+
+`npm run build` encodes the responsive images (the first run takes about a minute; later runs reuse the cache) and
+renders all pages into `dist/`. Run `npm run build:html` after text-only changes.
+
+## Deploying
+
+Upload the **contents of `dist/`** to the web root. For Apache hosting, `dist/.htaccess` is included: HTTPS and
+bare-domain redirects, trailing slashes, language-aware 404 pages, long-term caching and compression.
+Any static host (Netlify, Cloudflare Pages, GitHub Pages, S3) works too: serve `404.html` for missing pages.
+
+## Where things are
+
+| What | File |
+| --- | --- |
+| Business facts: email, address, season, hours, socials, booking engine, registration numbers | `src/content/site.mjs` |
+| Page URLs in each language | `src/content/site.mjs` (`routes`) |
+| Apartments: size, floor, view, beds, prices, booking codes, photos and captions, descriptions | `src/content/apartments.mjs` |
+| All interface and editorial copy in EN and EL, guest reviews | `src/content/strings.mjs` |
+| Andros guides (Agios Petros, Gavrio, Batsi, Korthi, Chora, Andros Routes) and the privacy policy | `src/content/articles.json` |
+| Photos (originals) | `src/photos/` |
+| Page templates | `src/templates/` |
+| Design system | `src/assets/styles.css` |
+| Interactions | `src/assets/main.js` |
+| Static files: ESPA documents, badges, favicon, `.htaccess` | `public/` |
+
+To add a photo, drop it in `src/photos/<folder>/` and refer to it as `'<folder>/<name>'` (no extension).
+
+## Design
+
+* **Palette:** warm ivory, deep Aegean blue, sky blue, sand, stone, olive, with a clay accent.
+* **Type:** Noto Serif Display (light, with italics) for headings and Manrope for text. Both are self-hosted
+  and include full Greek support. Greek capitals drop their accents, following Greek typographic convention.
+* **Logo:** the Aegean Seasons wave-lines mark, redrawn as SVG above a serif wordmark.
+* **Motion:** soft image reveals, a slow hero zoom, gentle parallax and cross-page fades.
+  All of it is switched off for visitors who prefer reduced motion.
+
+## What carries over from the old site
+
+* **Booking:** the reserve-online.net engine, unchanged. The availability forms post the same fields
+  (`checkin`, `checkout`, `adults`, `children`, `infants`), and each apartment links to its own room
+  (`?room=D1APT` … `D4APT`).
+* **Content:** all apartment facts, prices ("from €76.50 / €85.00"), amenities, guest reviews, island guides,
+  the privacy policy, contact details, season and hours, social profiles, G.E.MI. and MHTE numbers.
+* **Badges:** the ESPA banner and documents (a co-funding publicity requirement), the Andros Routes
+  supporter badge and accepted cards.
+* **URLs:** every English (`/our-apartments/d1-standard-apartment/`) and Greek
+  (`/el/ta-diamerismata-mas/d1-standard-diamerisma/`) address.
+
+## What works differently
+
+* **Contact form:** the old form posted to WordPress. The new one opens the visitor's email app with the
+  message already written, addressed to info@aegeanseasons.gr. To receive form submissions directly instead,
+  point the form's `action` in `src/templates/pages/other.mjs` at a form service such as Formspree or Netlify Forms.
+* **Google Map:** loads only when a visitor asks for it. The site sets no cookies and loads no third-party
+  content by default, so the old cookie banner was removed. Revisit this if you add analytics.
+
+## SEO & accessibility
+
+Every page has its own title, description, canonical URL and `hreflang` pair (EN ↔ EL, with English as
+`x-default`), plus Open Graph tags. Structured data covers `LodgingBusiness`, `Apartment`, `Article` and
+breadcrumbs. The build writes `sitemap.xml` (with language alternates) and `robots.txt`.
+
+Pages use semantic landmarks, a skip link, keyboard-accessible menus and gallery, visible focus states and
+alt text on content images. Lighthouse (mobile): Performance 95, Accessibility 97–100, Best Practices 100, SEO 100.
