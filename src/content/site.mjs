@@ -10,9 +10,12 @@ export const business = {
   name: 'Aegean Seasons',
   legalName: 'Aegean Seasons Apartments',
   email: 'info@aegeanseasons.gr',
-  // Terms of stay are the same as on Booking.com. Put the property's Booking.com
-  // link here and a "Terms of stay" button appears on every apartment page.
-  termsUrl: '',
+  // Terms of stay are the same as on Booking.com: the "Terms of stay" button on
+  // every apartment page opens the listing (empty it to hide the button).
+  termsUrl: {
+    en: 'https://www.booking.com/hotel/gr/aegean-seasons.en-gb.html',
+    el: 'https://www.booking.com/hotel/gr/aegean-seasons.el.html',
+  },
   mapsUrl: 'https://maps.app.goo.gl/f1SyCjv4tjpEgC7C6',
   mapsProfileUrl: 'https://maps.app.goo.gl/qBqSxHoMRtRdWjdV7',
   mapEmbed: 'https://www.google.com/maps/d/u/0/embed?mid=15JBBgdrDFSh1rv95VnIbIpi2LLIm5yY&ehbc=2E312F&noprof=1',

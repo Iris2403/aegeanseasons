@@ -174,8 +174,8 @@ export function apartmentPage(a, lang) {
         <p>${d.askText}</p>
         <a class="btn btn--solid btn--block" href="${url('contact', lang)}">${t.contactUs} ${icon('arrow')}</a>
         <p class="ask-card__contact">${icon('mail')}<a href="mailto:${business.email}?subject=${encodeURIComponent(code)}">${business.email}</a></p>
-        ${business.termsUrl ? `<div class="ask-card__terms">
-          <a class="btn btn--ghost btn--block" href="${business.termsUrl}" rel="noopener" target="_blank">${t.terms} ${icon('external')}</a>
+        ${business.termsUrl?.[lang] ? `<div class="ask-card__terms">
+          <a class="btn btn--ghost btn--block" href="${business.termsUrl[lang]}" rel="noopener" target="_blank">${t.terms} ${icon('external')}</a>
           <p class="fine">${t.termsNote}</p>
         </div>` : ''}
       </div>

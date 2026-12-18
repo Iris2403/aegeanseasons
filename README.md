@@ -84,7 +84,7 @@ To add a photo, drop it in `src/photos/<folder>/` and refer to it as `'<folder>/
 
 * **No online booking:** the site has no booking forms, booking buttons, prices, season or opening hours.
   Guests get in touch by email or the contact form. Each apartment page has a "Questions about D1?" card;
-  set `termsUrl` in `src/content/site.mjs` to the Booking.com listing to add a "Terms of stay" button there.
+  its "Terms of stay" button opens the Booking.com listing (`termsUrl` in `src/content/site.mjs`).
 * **The Stay:** apartments and facilities are one page (`/our-apartments/`), so one link shows every
   apartment, and each apartment keeps its own page to send to guests.
 
