@@ -16,6 +16,9 @@ ErrorDocument 404 /404.html
   RewriteRule ^ https://aegeanseasons.gr%{REQUEST_URI} [L,R=301]
   # Old WordPress batsi slug in Greek
   RewriteRule ^el/batsi/?$ /el/mpatsi/ [L,R=301]
+  # Facilities is now part of "The Stay" (the apartments page)
+  RewriteRule ^facilities/?$ /our-apartments/#facilities [L,R=301,NE]
+  RewriteRule ^el/paroches/?$ /el/ta-diamerismata-mas/#facilities [L,R=301,NE]
   # Add trailing slash to page URLs
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_URI} !/$

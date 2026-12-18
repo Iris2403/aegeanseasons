@@ -1,9 +1,9 @@
-import { business, url } from '../../content/site.mjs';
+import { url } from '../../content/site.mjs';
 import { strings } from '../../content/strings.mjs';
 import { apartments } from '../../content/apartments.mjs';
 import { img, icon, caps } from '../helpers.mjs';
 import {
-  sectionHead, bookingForm, apartmentCard, ctaBanner, mapEmbed, reviewsBlock,
+  sectionHead, apartmentCard, ctaBanner, mapEmbed, reviewsBlock,
   galleryItem, lightbox, guideCard, guideImages, guideOrder,
 } from '../components.mjs';
 
@@ -43,13 +43,12 @@ export function home(lang, ctx) {
       <p class="hero__text">${h.heroText}</p>
       <div class="btn-row">
         <a class="btn btn--light" href="${url('apartments', lang)}">${t.explore} ${icon('arrow')}</a>
-        <a class="btn btn--ghost-light" href="${business.bookingUrl}" rel="noopener">${t.book}</a>
+        <a class="btn btn--ghost-light" href="${url('contact', lang)}">${t.contactUs}</a>
       </div>
     </div>
     <a class="hero__scroll" href="#intro"><span>${t.scroll}</span><i aria-hidden="true"></i></a>
     <p class="hero__caption" aria-hidden="true">${h.heroCaption}</p>
-  </section>
-  <div class="container booking-dock">${bookingForm(lang, { variant: 'bar', idp: 'home' })}</div>`;
+  </section>`;
 
   const intro = `<section class="intro section" id="intro" aria-labelledby="intro-title">
     <div class="container intro__grid">
@@ -109,7 +108,7 @@ export function home(lang, ctx) {
       <div class="split-head">
         ${sectionHead({ eyebrow: h.amenEyebrow, title: h.amenTitle, id: 'amen-title' })}
         <div class="split-head__aside" data-reveal>
-          <a class="link-arrow" href="${url('facilities', lang)}">${t.facilitiesPage.heading.replace(/<[^>]+>/g, '')} ${icon('arrow')}</a>
+          <a class="link-arrow" href="${url('apartments', lang)}#facilities">${t.facilitiesPage.heading.replace(/<[^>]+>/g, '')} ${icon('arrow')}</a>
         </div>
       </div>
       <ul class="amen-grid">

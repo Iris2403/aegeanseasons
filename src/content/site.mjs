@@ -10,9 +10,9 @@ export const business = {
   name: 'Aegean Seasons',
   legalName: 'Aegean Seasons Apartments',
   email: 'info@aegeanseasons.gr',
-  bookingUrl: 'https://aegeanseasonsapartments.reserve-online.net/',
-  // Room codes used by the reserve-online booking engine (…/?room=D1APT)
-  bookingRoomUrl: (code) => `https://aegeanseasonsapartments.reserve-online.net/?room=${code}`,
+  // Terms of stay are the same as on Booking.com. Put the property's Booking.com
+  // link here and a "Terms of stay" button appears on every apartment page.
+  termsUrl: '',
   mapsUrl: 'https://maps.app.goo.gl/f1SyCjv4tjpEgC7C6',
   mapsProfileUrl: 'https://maps.app.goo.gl/qBqSxHoMRtRdWjdV7',
   mapEmbed: 'https://www.google.com/maps/d/u/0/embed?mid=15JBBgdrDFSh1rv95VnIbIpi2LLIm5yY&ehbc=2E312F&noprof=1',
@@ -26,15 +26,9 @@ export const business = {
     region: 'Andros, Cyclades',
     postalCountry: 'GR',
   },
-  season: { en: 'April – October', el: 'Απρίλιος – Οκτώβριος' },
-  hours: { en: 'Daily 08:00 – 22:00', el: 'Καθημερινά 08:00 – 22:00' },
   socials: [
     { id: 'instagram', label: 'Instagram', url: 'https://www.instagram.com/aegeanseasons/' },
     { id: 'facebook', label: 'Facebook', url: 'https://www.facebook.com/profile.php?id=61562509307773' },
-    { id: 'tiktok', label: 'TikTok', url: 'https://www.tiktok.com/@aegeanseasons' },
-    { id: 'youtube', label: 'YouTube', url: 'https://www.youtube.com/@aegeanseasons' },
-    { id: 'pinterest', label: 'Pinterest', url: 'https://gr.pinterest.com/aegeanseasons/' },
-    { id: 'x', label: 'X', url: 'https://x.com/aegeanseasons' },
   ],
   espaPdf: { en: '/docs/espa-tourismos-en.pdf', el: '/docs/espa-tourismos-el.pdf' },
   androsRoutesUrl: 'https://www.androsroutes.gr/',
@@ -49,7 +43,6 @@ export const routes = {
   d2: { en: '/our-apartments/d2-standard-apartment/', el: '/el/ta-diamerismata-mas/d2-standard-diamerisma/' },
   d3: { en: '/our-apartments/d3-standard-apartment/', el: '/el/ta-diamerismata-mas/d3-standard-diamerisma/' },
   d4: { en: '/our-apartments/d4-standard-apartment/', el: '/el/ta-diamerismata-mas/d4-standard-diamerisma/' },
-  facilities: { en: '/facilities/', el: '/el/paroches/' },
   andros: { en: '/andros-island/', el: '/el/to-nisi-tis-androy/' },
   'agios-petros': { en: '/agios-petros/', el: '/el/agios-petros/' },
   gavrio: { en: '/gavrio/', el: '/el/gayrio/' },
@@ -62,3 +55,10 @@ export const routes = {
 };
 
 export const url = (id, lang) => routes[id][lang];
+
+// Old addresses that now live inside another page. The build writes a small
+// page at each one that forwards visitors (and search engines) to the new place.
+export const redirects = [
+  // Facilities is now a section of "The Stay" (the apartments page)
+  { from: { en: '/facilities/', el: '/el/paroches/' }, to: (lang) => url('apartments', lang) + '#facilities' },
+];

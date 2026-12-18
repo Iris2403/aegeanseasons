@@ -5,14 +5,14 @@ import { existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
 
-import { SITE_URL, business, routes, url } from '../src/content/site.mjs';
+import { SITE_URL, business, routes, url, redirects } from '../src/content/site.mjs';
 import { strings } from '../src/content/strings.mjs';
 import { apartments } from '../src/content/apartments.mjs';
 import { loadImages, plain, srcOf } from '../src/templates/helpers.mjs';
 import { layout } from '../src/templates/layout.mjs';
 import { home } from '../src/templates/pages/home.mjs';
 import { apartmentsPage, apartmentPage } from '../src/templates/pages/apartments.mjs';
-import { facilitiesPage, androsPage, guidePage, contactPage, privacyPage, notFoundPage } from '../src/templates/pages/other.mjs';
+import { androsPage, guidePage, contactPage, privacyPage, notFoundPage } from '../src/templates/pages/other.mjs';
 import { guideOrder, guideHero, aptCode } from '../src/templates/components.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
@@ -58,9 +58,6 @@ const lodging = (lang) => ({
   email: business.email,
   image: [srcOf('property/facade', 1800), srcOf('apartments/d3-14', 1800), srcOf('andros/agios-petros-beach', 1800)].map((s) => SITE_URL + s),
   logo: `${SITE_URL}/favicon.svg`,
-  priceRange: '€€',
-  currenciesAccepted: 'EUR',
-  paymentAccepted: 'Visa, Mastercard, Diners Club, UnionPay',
   address: {
     '@type': 'PostalAddress',
     streetAddress: 'Kato Agios Petros',
@@ -72,14 +69,7 @@ const lodging = (lang) => ({
   numberOfRooms: 4,
   amenityFeature: ['Free Wi-Fi', 'Free parking', 'Air conditioning', 'Kitchen', 'Sea view', 'Washing machine', 'Wheelchair accessible apartment']
     .map((name) => ({ '@type': 'LocationFeatureSpecification', name, value: true })),
-  openingHoursSpecification: {
-    '@type': 'OpeningHoursSpecification',
-    dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
-    opens: '08:00',
-    closes: '22:00',
-  },
   sameAs: business.socials.map((s) => s.url),
-  potentialAction: { '@type': 'ReserveAction', target: business.bookingUrl },
 });
 
 const crumbLd = (items) => ({
@@ -115,20 +105,17 @@ for (const lang of LANGS) {
     jsonld: [lodging(lang)], headerTone: 'dark', render: () => home(lang, ctx) });
 
   pages.push({ ...base, id: 'apartments', title: t.apartmentsPage.title, description: t.apartmentsPage.description, image: 'property/facade',
-    jsonld: [crumbLd([homeCrumb, [t.nav.apartments, url('apartments', lang)]])], headerTone: 'dark', render: () => apartmentsPage(lang) });
+    jsonld: [crumbLd([homeCrumb, [t.nav.facilities, url('apartments', lang)]])], headerTone: 'dark', render: () => apartmentsPage(lang) });
 
   for (const a of apartments) {
     const code = aptCode(a, lang);
     pages.push({ ...base, id: a.id,
       title: `${code} · ${t.standard}, ${a.size} ${t.sqm} · Aegean Seasons, ${lang === 'el' ? 'Άνδρος' : 'Andros'}`,
       description: `${code} – ${t.standard}, ${a.size} ${t.sqm}, ${t.floor[a.floor].toLowerCase()}, ${t.view[a.view].toLowerCase()}. ${t.guestsUpTo(a.guests)}. ${a.text[lang][1].split('. ')[0]}.`,
-      image: a.cover, bookingUrl: business.bookingRoomUrl(a.bookingCode),
-      jsonld: [apartmentLd(a, lang), crumbLd([homeCrumb, [t.nav.apartments, url('apartments', lang)], [code, url(a.id, lang)]])],
+      image: a.cover,
+      jsonld: [apartmentLd(a, lang), crumbLd([homeCrumb, [t.nav.facilities, url('apartments', lang)], [code, url(a.id, lang)]])],
       headerTone: 'light', render: () => apartmentPage(a, lang) });
   }
-
-  pages.push({ ...base, id: 'facilities', title: t.facilitiesPage.title, description: t.facilitiesPage.description, image: 'property/terrace',
-    jsonld: [crumbLd([homeCrumb, [t.nav.facilities, url('facilities', lang)]])], headerTone: 'dark', render: () => facilitiesPage(lang) });
 
   pages.push({ ...base, id: 'andros', title: t.androsPage.title, description: t.androsPage.description, image: 'andros/chora',
     jsonld: [crumbLd([homeCrumb, [t.androsPage.eyebrow, url('andros', lang)]])], headerTone: 'dark', render: () => androsPage(lang, ctx) });
@@ -168,6 +155,26 @@ for (const lang of LANGS) {
   const guideTitles = Object.fromEntries(guideOrder.map((g) => [g, articles[g][lang].title]));
   const html = finalize(layout({ lang, id: null, guideTitles, title: t.notFound.title, description: t.notFound.text, headerTone: 'dark', noindex: true }, notFoundPage(lang)));
   await writeFile(path.join(DIST, lang === 'en' ? '404.html' : 'el/404.html'), html);
+}
+
+// --------------------------------------------------------- redirects
+// Pages that moved: a tiny page that forwards at once (search engines read the
+// canonical and the refresh as a permanent move). Apache also 301s these, see .htaccess.
+for (const r of redirects) {
+  for (const lang of LANGS) {
+    const to = r.to(lang);
+    const html = `<!doctype html>
+<html lang="${lang}"><head><meta charset="utf-8"><title>Aegean Seasons</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="${SITE_URL}${to}">
+<meta http-equiv="refresh" content="0; url=${BASE}${to}">
+<script>location.replace('${BASE}${to}')</script>
+</head><body><p><a href="${to}">Aegean Seasons</a></p></body></html>
+`;
+    const file = path.join(DIST, r.from[lang], 'index.html');
+    await mkdir(path.dirname(file), { recursive: true });
+    await writeFile(file, rebase(html));
+  }
 }
 
 // --------------------------------------------------------- sitemap & robots

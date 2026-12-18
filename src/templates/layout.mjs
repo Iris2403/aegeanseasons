@@ -54,7 +54,6 @@ export function layout(page, body) {
 ${body}
   </main>
   ${footer(page)}
-  ${mobileBookBar(page)}
 </body>
 </html>`;
 }
@@ -62,8 +61,8 @@ ${body}
 const navItems = (lang) => {
   const t = strings[lang].nav;
   return [
-    ['apartments', t.apartments, ['apartments', 'd1', 'd2', 'd3', 'd4']],
-    ['facilities', t.facilities, ['facilities']],
+    // "The Stay": the four apartments and the facilities, on one page
+    ['apartments', t.facilities, ['apartments', 'd1', 'd2', 'd3', 'd4']],
     ['andros', t.andros, ['andros', 'agios-petros', 'gavrio', 'batsi', 'korthi', 'chora', 'andros-routes']],
     ['contact', t.contact, ['contact']],
   ];
@@ -82,7 +81,8 @@ function langSwitch(page, cls = '') {
 function header(page) {
   const { lang, id } = page;
   const t = strings[lang];
-  const links = navItems(lang)
+  // Contact is the header's button on wide screens, so the text links skip it
+  const links = navItems(lang).filter(([rid]) => rid !== 'contact')
     .map(([rid, label, group]) => `<li><a href="${url(rid, lang)}"${group.includes(id) ? ' aria-current="page"' : ''}>${label}</a></li>`)
     .join('');
   const mobileLinks = [['home', t.nav.home, ['home']], ...navItems(lang)]
@@ -98,7 +98,7 @@ function header(page) {
       </nav>
       <div class="site-header__actions">
         ${langSwitch(page, 'lang--header')}
-        <a class="btn btn--small btn--solid site-header__book" href="${business.bookingUrl}" rel="noopener">${t.book}</a>
+        <a class="btn btn--small btn--solid site-header__cta" href="${url('contact', lang)}"${id === 'contact' ? ' aria-current="page"' : ''}>${t.nav.contact}</a>
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" data-menu-toggle>
           <span class="menu-toggle__label">${t.nav.menu}</span>
           <span class="menu-toggle__lines" aria-hidden="true"><span></span><span></span></span>
@@ -110,7 +110,6 @@ function header(page) {
     <div class="menu__inner">
       <nav><ul class="menu__links">${mobileLinks}</ul></nav>
       <div class="menu__foot">
-        <a class="btn btn--solid btn--block" href="${business.bookingUrl}" rel="noopener">${t.book}</a>
         <p><a href="mailto:${business.email}">${business.email}</a><br>${business.address[lang]}</p>
         ${langSwitch(page, 'lang--menu')}
       </div>
@@ -129,15 +128,15 @@ function footer(page) {
         <div class="site-footer__brand">
           <a href="${url('home', lang)}" class="site-footer__logo">${logo('Aegean Seasons Apartments')}</a>
           <p>${f.tagline}</p>
-          <a class="btn btn--light" href="${business.bookingUrl}" rel="noopener">${t.book} ${icon('arrow')}</a>
+          <a class="btn btn--light" href="${url('contact', lang)}">${t.contactUs} ${icon('arrow')}</a>
         </div>
         <div class="site-footer__cols">
           <div>
             <h2 class="eyebrow">${caps(f.stay)}</h2>
             <ul>
-              ${a('apartments', t.nav.apartments)}
+              ${a('apartments', t.nav.facilities)}
               ${['d1', 'd2', 'd3', 'd4'].map((d) => a(d, t.aptName(lang === 'el' ? d.toUpperCase().replace('D', 'Δ') : d.toUpperCase()))).join('')}
-              ${a('facilities', t.nav.facilities)}
+              <li><a href="${url('apartments', lang)}#facilities">${t.facilitiesPage.eyebrow}</a></li>
             </ul>
           </div>
           <div>
@@ -152,8 +151,6 @@ function footer(page) {
             <ul class="site-footer__contact">
               <li><a href="mailto:${business.email}">${icon('mail')}${business.email}</a></li>
               <li><a href="${business.mapsUrl}" rel="noopener">${icon('pin')}${business.address[lang]}</a></li>
-              <li>${icon('calendar')}${business.season[lang]}</li>
-              <li>${icon('clock')}${business.hours[lang]}</li>
             </ul>
             <ul class="socials" aria-label="${t.contactPage.follow}">
               ${business.socials.map((s) => `<li><a href="${s.url}" rel="noopener" aria-label="${s.label}">${icon(s.id)}</a></li>`).join('')}
@@ -166,7 +163,6 @@ function footer(page) {
           <img src="/badges/espa-banner-${lang}.webp" width="${lang === 'el' ? 613 : 601}" height="${lang === 'el' ? 80 : 82}" alt="${f.espa}" loading="lazy">
         </a>
         <a href="${url('andros-routes', lang)}" class="routes-badge"><img src="/badges/andros-routes-supporter-2025.webp" width="214" height="300" alt="${f.routes}" loading="lazy"></a>
-        <img class="cards" src="/badges/cards.png" width="232" height="28" alt="${f.cards}" loading="lazy">
       </div>
       <div class="site-footer__bottom">
         <p>${f.rights(YEAR)}</p>
@@ -175,15 +171,6 @@ function footer(page) {
       </div>
     </div>
   </footer>`;
-}
-
-function mobileBookBar(page) {
-  const t = strings[page.lang];
-  const target = page.bookingUrl ?? business.bookingUrl;
-  return `<div class="book-bar" data-book-bar>
-    <a class="btn btn--solid" href="${target}" rel="noopener">${t.book}</a>
-    <a class="book-bar__mail" href="mailto:${business.email}" aria-label="${t.home.emailUs}">${icon('mail')}</a>
-  </div>`;
 }
 
 export { routes };

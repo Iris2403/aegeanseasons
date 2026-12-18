@@ -48,9 +48,9 @@ To try a sub-folder build locally: `SITE_URL=https://example.github.io/aegeansea
 
 | What | File |
 | --- | --- |
-| Business facts: email, address, season, hours, socials, booking engine, registration numbers | `src/content/site.mjs` |
+| Business facts: email, address, socials, terms-of-stay link, registration numbers, moved addresses | `src/content/site.mjs` |
 | Page URLs in each language | `src/content/site.mjs` (`routes`) |
-| Apartments: size, floor, view, beds, prices, booking codes, photos and captions, descriptions | `src/content/apartments.mjs` |
+| Apartments: size, floor, view, beds, photos and captions, descriptions | `src/content/apartments.mjs` |
 | All interface and editorial copy in EN and EL, guest reviews | `src/content/strings.mjs` |
 | Andros guides (Agios Petros, Gavrio, Batsi, Korthi, Chora, Andros Routes) and the privacy policy | `src/content/articles.json` |
 | Photos (originals) | `src/photos/` |
@@ -72,17 +72,21 @@ To add a photo, drop it in `src/photos/<folder>/` and refer to it as `'<folder>/
 
 ## What carries over from the old site
 
-* **Booking:** the reserve-online.net engine, unchanged. The availability forms post the same fields
-  (`checkin`, `checkout`, `adults`, `children`, `infants`), and each apartment links to its own room
-  (`?room=D1APT` … `D4APT`).
-* **Content:** all apartment facts, prices ("from €76.50 / €85.00"), amenities, guest reviews, island guides,
-  the privacy policy, contact details, season and hours, social profiles, G.E.MI. and MHTE numbers.
-* **Badges:** the ESPA banner and documents (a co-funding publicity requirement), the Andros Routes
-  supporter badge and accepted cards.
+* **Content:** all apartment facts, amenities, guest reviews, island guides, the privacy policy, contact
+  details, Facebook and Instagram, G.E.MI. and MHTE numbers.
+* **Badges:** the ESPA banner and documents (a co-funding publicity requirement) and the Andros Routes
+  supporter badge.
 * **URLs:** every English (`/our-apartments/d1-standard-apartment/`) and Greek
-  (`/el/ta-diamerismata-mas/d1-standard-diamerisma/`) address.
+  (`/el/ta-diamerismata-mas/d1-standard-diamerisma/`) address. The old Facilities pages
+  (`/facilities/`, `/el/paroches/`) forward to the Facilities section of The Stay.
 
 ## What works differently
+
+* **No online booking:** the site has no booking forms, booking buttons, prices, season or opening hours.
+  Guests get in touch by email or the contact form. Each apartment page has a "Questions about D1?" card;
+  set `termsUrl` in `src/content/site.mjs` to the Booking.com listing to add a "Terms of stay" button there.
+* **The Stay:** apartments and facilities are one page (`/our-apartments/`), so one link shows every
+  apartment, and each apartment keeps its own page to send to guests.
 
 * **Contact form:** the old form posted to WordPress. The new one opens the visitor's email app with the
   message already written, addressed to info@aegeanseasons.gr. To receive form submissions directly instead,

@@ -27,9 +27,13 @@ for (const file of pages) {
   const html = await readFile(file, 'utf8');
   const note = (m) => problems.push(`${rel}: ${m}`);
 
-  if ((html.match(/<h1[\s>]/g) || []).length !== 1) note('expected exactly one <h1>');
-  if (!/<title>[^<]{10,}<\/title>/.test(html)) note('missing <title>');
-  if (!/<meta name="description" content="[^"]{30,}"/.test(html)) note('missing meta description');
+  // Forwarding pages for moved addresses only need working links
+  const isRedirect = html.includes('http-equiv="refresh"');
+  if (!isRedirect) {
+    if ((html.match(/<h1[\s>]/g) || []).length !== 1) note('expected exactly one <h1>');
+    if (!/<title>[^<]{10,}<\/title>/.test(html)) note('missing <title>');
+    if (!/<meta name="description" content="[^"]{30,}"/.test(html)) note('missing meta description');
+  }
   for (const tag of html.match(/<img\b[^>]*>/g) || []) if (!/\salt="/.test(tag)) note(`img without alt: ${tag.slice(0, 80)}`);
 
   const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);

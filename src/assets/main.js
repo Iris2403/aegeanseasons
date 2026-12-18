@@ -9,11 +9,8 @@
 
   /* ------------------------------------------------ header: solid on scroll, hides when scrolling down */
   const header = $('[data-header]');
-  const bookBar = $('[data-book-bar]');
-  const footer = $('.site-footer');
   let lastY = window.scrollY;
   let ticking = false;
-  const heroEnd = () => (($('.hero, .page-hero, .apt-hero') || {}).offsetHeight || 400) * 0.6;
 
   function onScroll() {
     const y = window.scrollY;
@@ -21,10 +18,6 @@
       header.classList.toggle('is-solid', y > 40);
       header.classList.toggle('is-hidden', y > 500 && y > lastY + 4);
       if (y < lastY - 4) header.classList.remove('is-hidden');
-    }
-    if (bookBar) {
-      const nearFooter = footer && footer.getBoundingClientRect().top < window.innerHeight;
-      bookBar.classList.toggle('is-visible', y > heroEnd() && !nearFooter);
     }
     lastY = y;
     ticking = false;
@@ -38,6 +31,7 @@
   const toggle = $('[data-menu-toggle]');
   const menu = $('[data-menu]');
   const main = $('#main');
+  const footer = $('.site-footer');
   if (toggle && menu) {
     const label = $('.menu-toggle__label', toggle);
     const openText = label.textContent;
@@ -101,24 +95,6 @@
     window.addEventListener('scroll', () => { if (!p) { p = true; requestAnimationFrame(() => { run(); p = false; }); } }, { passive: true });
     run();
   }
-
-  /* ------------------------------------------------ booking forms: sensible dates */
-  const iso = (d) => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
-  $$('[data-booking-form]').forEach((form) => {
-    const inp = $('[data-checkin]', form);
-    const out = $('[data-checkout]', form);
-    const today = new Date();
-    inp.min = iso(today);
-    const sync = () => {
-      if (!inp.value) return;
-      const next = new Date(inp.value);
-      next.setDate(next.getDate() + 1);
-      out.min = iso(next);
-      if (!out.value || out.value <= inp.value) out.value = iso(next);
-    };
-    inp.addEventListener('change', sync);
-    out.min = iso(new Date(today.getTime() + 864e5));
-  });
 
   /* ------------------------------------------------ lightbox */
   const dialog = $('[data-lightbox-dialog]');

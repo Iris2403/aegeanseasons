@@ -1,45 +1,10 @@
 import { business, url } from '../../content/site.mjs';
 import { strings } from '../../content/strings.mjs';
-import { apartments } from '../../content/apartments.mjs';
 import { img, icon, caps } from '../helpers.mjs';
 import {
   pageHero, sectionHead, ctaBanner, mapEmbed, guideCard, guideImages, guideHero, guideOrder,
-  apartmentCard, bookingForm, galleryItem, lightbox,
+  galleryItem, lightbox,
 } from '../components.mjs';
-
-// ------------------------------------------------------------ facilities
-export function facilitiesPage(lang) {
-  const t = strings[lang];
-  const p = t.facilitiesPage;
-  return [
-    pageHero({ lang, eyebrow: p.eyebrow, title: p.heading, lead: p.lead, image: 'property/terrace', size: 'medium' }),
-    `<section class="section" aria-label="${p.eyebrow}">
-      <div class="container">
-        <ul class="amen-grid amen-grid--light">
-          ${t.facilities.map(([ic, title, text], i) => `<li data-reveal style="--d:${i % 3}">${icon(ic, 'icon icon--lg')}<h2>${title}</h2><p>${text}</p></li>`).join('')}
-        </ul>
-      </div>
-    </section>`,
-    `<section class="section section--sand" aria-labelledby="why-title">
-      <div class="container why">
-        <figure class="why__media" data-reveal="img">${img('property/blue-balcony', { alt: lang === 'el' ? 'Λευκή πρόσοψη με μπλε μπαλκόνι' : 'White façade with a blue balcony', sizes: '(min-width: 900px) 45vw, 100vw' })}</figure>
-        <div class="why__copy">
-          ${sectionHead({ eyebrow: t.home.amenEyebrow, title: p.whyTitle, id: 'why-title' })}
-          <ol class="why__list">
-            ${p.why.map(([h, x], i) => `<li data-reveal><span class="why__num">0${i + 1}</span><div><h3>${h}</h3><p>${x}</p></div></li>`).join('')}
-          </ol>
-        </div>
-      </div>
-    </section>`,
-    `<section class="section" aria-labelledby="fa-apts">
-      <div class="container">
-        ${sectionHead({ eyebrow: t.home.aptEyebrow, title: t.home.aptTitle, id: 'fa-apts' })}
-        <div class="apt-grid">${apartments.map((a, i) => apartmentCard(a, lang, { i: i % 2 })).join('')}</div>
-      </div>
-    </section>`,
-    ctaBanner({ lang, eyebrow: t.home.ctaEyebrow, title: t.home.ctaTitle, text: t.home.ctaText }),
-  ].join('\n');
-}
 
 // ------------------------------------------------------------ Andros hub
 export function androsPage(lang, ctx) {
@@ -115,8 +80,7 @@ export function guidePage(id, lang, ctx) {
             ${img('apartments/d3-14', { alt: '', sizes: '320px' })}
             <h2 class="display-3">${t.guide.stayTitle}</h2>
             <p>${t.guide.stayText}</p>
-            <a class="btn btn--solid btn--block" href="${business.bookingUrl}" rel="noopener">${t.book}</a>
-            <a class="link-arrow" href="${url('apartments', lang)}">${t.explore} ${icon('arrow')}</a>
+            <a class="btn btn--solid btn--block" href="${url('apartments', lang)}">${t.explore} ${icon('arrow')}</a>
           </div>
         </aside>
       </div>
@@ -148,18 +112,11 @@ export function contactPage(lang) {
           <dl class="contact__list">
             <div><dt>${icon('mail')}${c.email}</dt><dd><a href="mailto:${business.email}">${business.email}</a></dd></div>
             <div><dt>${icon('pin')}${c.visit}</dt><dd><a href="${business.mapsUrl}" rel="noopener">${business.address[lang]}</a></dd></div>
-            <div><dt>${icon('calendar')}${c.season}</dt><dd>${business.season[lang]}</dd></div>
-            <div><dt>${icon('clock')}${c.hours}</dt><dd>${business.hours[lang]}</dd></div>
           </dl>
           <p class="eyebrow">${caps(c.follow)}</p>
           <ul class="socials socials--dark">
             ${business.socials.map((s) => `<li><a href="${s.url}" rel="noopener" aria-label="${s.label}">${icon(s.id)}</a></li>`).join('')}
           </ul>
-          <div class="contact__book">
-            <h2 class="display-3">${c.bookTitle}</h2>
-            <p>${c.bookText}</p>
-            <a class="btn btn--solid" href="${business.bookingUrl}" rel="noopener">${t.book} ${icon('arrow')}</a>
-          </div>
         </div>
         <form class="contact__form" action="mailto:${business.email}" method="post" enctype="text/plain" data-contact-form data-to="${business.email}" data-subject="${c.subject}" data-reveal>
           <h2 class="display-3">${c.formTitle}</h2>
@@ -223,4 +180,3 @@ export function notFoundPage(lang) {
   </section>`;
 }
 
-export { bookingForm };

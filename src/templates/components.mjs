@@ -1,6 +1,6 @@
 import { business, url } from '../content/site.mjs';
 import { strings, reviews } from '../content/strings.mjs';
-import { img, icon, esc, caps, formatPrice, srcOf, imageInfo, plain } from './helpers.mjs';
+import { img, icon, esc, caps, srcOf, imageInfo, plain } from './helpers.mjs';
 
 export const aptCode = (a, lang) => (lang === 'el' ? a.code.replace('D', 'Δ') : a.code);
 
@@ -10,37 +10,6 @@ export function sectionHead({ eyebrow, title, text = '', align = 'left', level =
       <h${level} class="display-2"${id ? ` id="${id}"` : ''}>${title}</h${level}>
       ${text ? `<p class="lead">${text}</p>` : ''}
     </header>`;
-}
-
-/** Availability form, posting to the existing reserve-online booking engine. */
-export function bookingForm(lang, { variant = 'bar', idp = 'bf' } = {}) {
-  const f = strings[lang].form;
-  const opts = (arr, start, sel) => arr.map((label, i) => `<option value="${i + start}"${i + start === sel ? ' selected' : ''}>${label}</option>`).join('');
-  return `<form class="booking booking--${variant}" action="${business.bookingUrl}" method="post" data-booking-form>
-      <p class="booking__title eyebrow">${caps(f.title)}</p>
-      <div class="booking__field booking__field--date">
-        <label for="${idp}-in">${f.checkin}</label>
-        <input id="${idp}-in" name="checkin" type="date" required data-checkin>
-      </div>
-      <div class="booking__field booking__field--date">
-        <label for="${idp}-out">${f.checkout}</label>
-        <input id="${idp}-out" name="checkout" type="date" required data-checkout>
-      </div>
-      <div class="booking__field">
-        <label for="${idp}-ad">${f.adults}</label>
-        <select id="${idp}-ad" name="adults">${opts(f.adultsOpt, 1, 2)}</select>
-      </div>
-      <div class="booking__field">
-        <label for="${idp}-ch">${f.children}</label>
-        <select id="${idp}-ch" name="children">${opts(f.childrenOpt, 0, 0)}</select>
-      </div>
-      <div class="booking__field">
-        <label for="${idp}-in2">${f.infants}</label>
-        <select id="${idp}-in2" name="infants">${opts(f.infantsOpt, 0, 0)}</select>
-      </div>
-      <button class="btn btn--solid booking__submit" type="submit">${f.submit} ${icon('arrow')}</button>
-      ${variant === 'card' ? `<p class="booking__note">${f.secure}</p>` : ''}
-    </form>`;
 }
 
 export function aptMeta(a, lang) {
@@ -70,7 +39,6 @@ export function apartmentCard(a, lang, { sizes = '(min-width: 900px) 46vw, 92vw'
           <p class="apt-card__text">${a.text[lang][0].split('. ')[0]}.</p>
           <ul class="chips">${chips.map(([ic, l]) => `<li>${ic}${l}</li>`).join('')}</ul>
           <div class="apt-card__foot">
-            <span class="price"><small>${t.from}</small> ${formatPrice(a.priceFrom, lang)}</span>
             <span class="link-arrow">${t.discover} ${icon('arrow')}</span>
           </div>
         </div>
@@ -99,7 +67,7 @@ export function breadcrumbs(crumbs, lang) {
     .join('')}</ol></nav>`;
 }
 
-export function ctaBanner({ lang, eyebrow, title, text, image = 'andros/agios-petros-sunset', bookingUrl = business.bookingUrl, bookLabel }) {
+export function ctaBanner({ lang, eyebrow, title, text, image = 'andros/agios-petros-sunset' }) {
   const t = strings[lang];
   return `<section class="cta-banner" aria-labelledby="cta-title">
       <div class="cta-banner__media" data-parallax>${img(image, { alt: '', sizes: '100vw' })}</div>
@@ -108,10 +76,9 @@ export function ctaBanner({ lang, eyebrow, title, text, image = 'andros/agios-pe
         <h2 class="display-1" id="cta-title">${title}</h2>
         ${text ? `<p class="lead">${text}</p>` : ''}
         <div class="btn-row">
-          <a class="btn btn--light" href="${bookingUrl}" rel="noopener">${bookLabel ?? t.book} ${icon('arrow')}</a>
+          <a class="btn btn--light" href="${url('contact', lang)}">${t.contactUs} ${icon('arrow')}</a>
           <a class="btn btn--ghost-light" href="mailto:${business.email}">${t.home.emailUs}</a>
         </div>
-        <p class="cta-banner__meta">${business.season[lang]} · ${business.hours[lang]}</p>
       </div>
     </section>`;
 }

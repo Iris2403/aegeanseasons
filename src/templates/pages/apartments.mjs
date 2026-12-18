@@ -1,14 +1,14 @@
 import { business, url } from '../../content/site.mjs';
 import { strings } from '../../content/strings.mjs';
 import { apartments } from '../../content/apartments.mjs';
-import { img, icon, caps, formatPrice, srcOf, esc } from '../helpers.mjs';
+import { img, icon, caps, srcOf, esc } from '../helpers.mjs';
 import {
-  pageHero, sectionHead, bookingForm, ctaBanner, aptCode, aptMeta, galleryItem, lightbox, mapEmbed,
+  pageHero, sectionHead, ctaBanner, aptCode, aptMeta, galleryItem, lightbox, mapEmbed,
 } from '../components.mjs';
 
 const yes = '<span class="tick" aria-hidden="true">●</span>';
 
-// ------------------------------------------------------------ overview
+// ------------------------------------------------------------ The Stay: apartments + facilities
 export function apartmentsPage(lang) {
   const t = strings[lang];
   const p = t.apartmentsPage;
@@ -34,11 +34,7 @@ export function apartmentsPage(lang) {
           ${a.washer ? `<li>${icon('washer')}${t.washer}</li>` : ''}
         </ul>
         <div class="apt-row__foot">
-          <span class="price"><small>${t.from}</small> ${formatPrice(a.priceFrom, lang)}</span>
-          <div class="btn-row">
-            <a class="btn btn--solid" href="${url(a.id, lang)}">${t.discover} ${icon('arrow')}</a>
-            <a class="btn btn--ghost" href="${business.bookingRoomUrl(a.bookingCode)}" rel="noopener">${t.bookShort}</a>
-          </div>
+          <a class="btn btn--solid" href="${url(a.id, lang)}">${t.discover} ${icon('arrow')}</a>
         </div>
       </div>
     </article>`;
@@ -59,19 +55,27 @@ export function apartmentsPage(lang) {
             <tr><th scope="row">${t.facts.beds}</th>${apartments.map((a) => `<td>${t.beds[a.beds]}</td>`).join('')}</tr>
             <tr><th scope="row">${t.accessible}</th>${apartments.map((a) => `<td>${a.accessible ? yes + `<span class="sr-only">✓</span>` : '–'}</td>`).join('')}</tr>
             <tr><th scope="row">${t.washer}</th>${apartments.map((a) => `<td>${a.washer ? yes + `<span class="sr-only">✓</span>` : '–'}</td>`).join('')}</tr>
-            <tr><th scope="row">${t.from}</th>${apartments.map((a) => `<td>${formatPrice(a.priceFrom, lang)}</td>`).join('')}</tr>
           </tbody>
         </table>
       </div>
-      <p class="fine" data-reveal>${t.priceNote}</p>
+    </div>
+  </section>`;
+
+  const f = t.facilitiesPage;
+  const facilities = `<section class="section" id="facilities" aria-labelledby="fac-title">
+    <div class="container">
+      ${sectionHead({ eyebrow: f.eyebrow, title: f.heading, text: f.lead, id: 'fac-title' })}
+      <ul class="amen-grid amen-grid--light">
+        ${t.facilities.map(([ic, title, text], i) => `<li data-reveal style="--d:${i % 3}">${icon(ic, 'icon icon--lg')}<h3>${title}</h3><p>${text}</p></li>`).join('')}
+      </ul>
     </div>
   </section>`;
 
   return [
     pageHero({ lang, eyebrow: p.eyebrow, title: p.heading, lead: p.lead, image: 'property/facade', alt: '', size: 'medium' }),
-    `<div class="container booking-dock">${bookingForm(lang, { idp: 'apts' })}</div>`,
-    `<section class="section" aria-label="${p.eyebrow}"><div class="container apt-rows">${rows}</div></section>`,
+    `<section class="section" aria-label="${t.nav.apartments}"><div class="container apt-rows">${rows}</div></section>`,
     compare,
+    facilities,
     ctaBanner({ lang, eyebrow: t.home.ctaEyebrow, title: t.home.ctaTitle, text: t.home.ctaText }),
   ].join('\n');
 }
@@ -82,7 +86,6 @@ export function apartmentPage(a, lang) {
   const d = t.detail;
   const code = aptCode(a, lang);
   const others = apartments.filter((x) => x.id !== a.id);
-  const roomUrl = business.bookingRoomUrl(a.bookingCode);
 
   const mosaic = `<section class="apt-hero" aria-label="${t.lightbox.label}">
     <div class="apt-mosaic" data-count="${a.gallery.length}">
@@ -118,7 +121,7 @@ export function apartmentPage(a, lang) {
       <header class="apt-title">
         <nav class="crumbs crumbs--dark" aria-label="Breadcrumb"><ol>
           <li><a href="${url('home', lang)}">${t.nav.home}</a></li>
-          <li><a href="${url('apartments', lang)}">${t.nav.apartments}</a></li>
+          <li><a href="${url('apartments', lang)}">${t.nav.facilities}</a></li>
           <li><span aria-current="page">${code}</span></li>
         </ol></nav>
         <p class="eyebrow">${caps(aptMeta(a, lang))}${a.accessible ? ' · ' + caps(t.accessible) : ''}</p>
@@ -165,14 +168,16 @@ export function apartmentPage(a, lang) {
       </section>
     </div>
 
-    <aside class="apt-aside" aria-label="${t.book}">
-      <div class="book-card">
-        <p class="book-card__price"><small>${t.from}</small> ${formatPrice(a.priceFrom, lang)}</p>
-        <p class="fine">${t.priceNote}</p>
-        <a class="btn btn--solid btn--block" href="${roomUrl}" rel="noopener">${d.bookThis(code)} ${icon('arrow')}</a>
-        <div class="book-card__divider"><span>${caps(t.form.title)}</span></div>
-        ${bookingForm(lang, { variant: 'card', idp: 'apt' }).replace(`<p class="booking__title eyebrow">${caps(t.form.title)}</p>`, '')}
-        <p class="book-card__contact">${icon('mail')}<a href="mailto:${business.email}?subject=${encodeURIComponent(code)}">${business.email}</a></p>
+    <aside class="apt-aside" aria-labelledby="ask-title">
+      <div class="ask-card">
+        <h2 class="display-3" id="ask-title">${d.askTitle(code)}</h2>
+        <p>${d.askText}</p>
+        <a class="btn btn--solid btn--block" href="${url('contact', lang)}">${t.contactUs} ${icon('arrow')}</a>
+        <p class="ask-card__contact">${icon('mail')}<a href="mailto:${business.email}?subject=${encodeURIComponent(code)}">${business.email}</a></p>
+        ${business.termsUrl ? `<div class="ask-card__terms">
+          <a class="btn btn--ghost btn--block" href="${business.termsUrl}" rel="noopener" target="_blank">${t.terms} ${icon('external')}</a>
+          <p class="fine">${t.termsNote}</p>
+        </div>` : ''}
       </div>
     </aside>
   </div>`;
@@ -185,7 +190,7 @@ export function apartmentPage(a, lang) {
           <div class="mini-card__media">${img(o.card, { alt: '', sizes: '(min-width: 900px) 30vw, 80vw' })}</div>
           <p class="eyebrow">${caps(aptMeta(o, lang))}</p>
           <h3 class="mini-card__title">${aptCode(o, lang)} <em>${t.standard}</em></h3>
-          <p class="mini-card__meta">${o.size} ${t.sqm} · ${t.guestsUpTo(o.guests)} · <span class="price"><small>${t.from}</small> ${formatPrice(o.priceFrom, lang)}</span></p>
+          <p class="mini-card__meta">${o.size} ${t.sqm} · ${t.guestsUpTo(o.guests)}</p>
         </a>`).join('')}
       </div>
     </div>
@@ -195,7 +200,7 @@ export function apartmentPage(a, lang) {
     mosaic,
     body,
     otherApts,
-    ctaBanner({ lang, eyebrow: t.home.ctaEyebrow, title: d.ctaTitle(code), text: d.bookLead, image: a.cover, bookingUrl: roomUrl, bookLabel: d.bookThis(code) }),
+    ctaBanner({ lang, eyebrow: t.home.ctaEyebrow, title: d.ctaTitle(code), text: d.askLead, image: a.cover }),
     lightbox(lang),
   ].join('\n');
 }
