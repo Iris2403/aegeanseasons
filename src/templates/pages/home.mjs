@@ -3,24 +3,8 @@ import { strings } from '../../content/strings.mjs';
 import { apartments } from '../../content/apartments.mjs';
 import { img, icon, caps } from '../helpers.mjs';
 import {
-  sectionHead, apartmentCard, ctaBanner, mapEmbed, reviewsBlock,
-  galleryItem, lightbox, guideCard, guideImages, guideOrder,
+  sectionHead, apartmentCard, ctaBanner, mapEmbed, guideCard, guideImages, guideOrder,
 } from '../components.mjs';
-
-const galleryKeys = [
-  ['property/facade', { en: 'Aegean Seasons: white walls, natural stone and blue balconies', el: 'Aegean Seasons: λευκοί τοίχοι, φυσική πέτρα και μπλε μπαλκόνια' }, 'g-tall'],
-  ['apartments/d3-14', null, ''],
-  ['andros/agios-petros-beach', { en: 'Aerial view of Agios Petros beach', el: 'Η παραλία του Αγίου Πέτρου από ψηλά' }, 'g-wide'],
-  ['apartments/d4-10', null, ''],
-  ['apartments/d1-04', null, 'g-tall'],
-  ['property/whitewash', { en: 'Whitewashed walls and blue railings under a clear sky', el: 'Ασβεστωμένοι τοίχοι και μπλε κάγκελα κάτω από καθαρό ουρανό' }, ''],
-  ['apartments/d3-10', null, ''],
-  ['andros/batsi', { en: 'Fishing boats in the harbour of Batsi', el: 'Ψαρόβαρκες στο λιμάνι του Μπατσίου' }, 'g-wide'],
-  ['apartments/d2-06', null, ''],
-  ['apartments/d3-12', null, ''],
-  ['apartments/d4-14', null, ''],
-  ['andros/chora', { en: 'Chora, the capital of Andros, on its peninsula', el: 'Η Χώρα της Άνδρου στη χερσόνησό της' }, ''],
-];
 
 export function home(lang, ctx) {
   const t = strings[lang];
@@ -117,22 +101,6 @@ export function home(lang, ctx) {
     </div>
   </section>`;
 
-  const reviews = `<section class="section reviews-section" aria-labelledby="rev-title">
-    <div class="container">
-      ${sectionHead({ eyebrow: h.reviewsEyebrow, title: h.reviewsTitle, id: 'rev-title' })}
-      ${reviewsBlock(lang)}
-    </div>
-  </section>`;
-
-  const gallery = `<section class="section section--tight" aria-labelledby="gal-title">
-    <div class="container">
-      ${sectionHead({ eyebrow: h.galleryEyebrow, title: h.galleryTitle, align: 'center', id: 'gal-title' })}
-      <div class="mosaic">
-        ${galleryKeys.map(([k, alt, cls], i) => galleryItem(k, alt ? alt[lang] : altFor(k), { group: 'home', index: i, cls, sizes: cls === 'g-wide' ? '(min-width: 900px) 50vw, 100vw' : '(min-width: 900px) 25vw, 50vw' })).join('')}
-      </div>
-    </div>
-  </section>`;
-
   const location = `<section class="section section--sand location" aria-labelledby="loc-title">
     <div class="container location__grid">
       <div class="location__copy">
@@ -160,5 +128,5 @@ export function home(lang, ctx) {
 
   const cta = ctaBanner({ lang, eyebrow: h.ctaEyebrow, title: h.ctaTitle, text: h.ctaText });
 
-  return [hero, intro, apts, experience, amenities, reviews, gallery, location, guides, cta, lightbox(lang)].join('\n');
+  return [hero, intro, apts, experience, amenities, location, guides, cta].join('\n');
 }

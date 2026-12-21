@@ -38,7 +38,6 @@ export const strings = {
     standard: 'Standard Apartment',
     aptName: (code) => `${code} · Standard Apartment`,
     lightbox: { close: 'Close gallery', prev: 'Previous photo', next: 'Next photo', label: 'Photo gallery' },
-    carousel: { prev: 'Previous', next: 'Next' },
     scroll: 'Scroll',
     home: {
       title: 'Aegean Seasons · Apartments by the sea in Agios Petros, Andros',
@@ -96,10 +95,6 @@ export const strings = {
       ],
       amenEyebrow: 'The stay',
       amenTitle: 'Everything you need, <em>nothing you don’t</em>',
-      reviewsEyebrow: 'Guest words',
-      reviewsTitle: 'Stories from <em>our guests</em>',
-      galleryEyebrow: 'Gallery',
-      galleryTitle: 'Light, stone <em>&amp; sea</em>',
       locEyebrow: 'Location',
       locTitle: 'Kato Agios Petros, <em>Andros</em>',
       locText: [
@@ -116,7 +111,7 @@ export const strings = {
       guidesTitle: 'So much to visit, <em>taste, experience</em>',
       ctaEyebrow: 'Summer on Andros',
       ctaTitle: 'Your island summer <em>begins here</em>',
-      ctaText: 'Questions about the apartments, Andros or getting here? Write to us and we will reply within 24 hours.',
+      ctaText: 'Questions about the apartments, Andros or getting here? Write to us.',
       emailUs: 'Email us',
     },
     facts: {
@@ -193,8 +188,8 @@ export const strings = {
       openMap: 'Open in Google Maps',
       others: 'Other apartments',
       askTitle: (code) => `Questions about ${code}?`,
-      askText: 'Write to us about the apartment, your dates or anything else. We reply within 24 hours.',
-      askLead: 'Want to know more? Write to us and we will reply within 24 hours.',
+      askText: 'Write to us about the apartment, your dates or anything else.',
+      askLead: 'Want to know more? Write to us.',
       ctaTitle: (code) => `Make ${code} <em>your summer home</em>`,
     },
     apartmentsPage: {
@@ -247,10 +242,9 @@ export const strings = {
     contactPage: {
       title: 'Contact Us · Aegean Seasons, Andros',
       description:
-        'Contact Us. Get in touch by email or our contact form and we will reply within 24 hours.',
+        'Contact Us. Get in touch by email or through our contact form.',
       eyebrow: 'Contact',
       heading: 'Let’s plan <em>your summer</em>',
-      lead: 'For anything you may need, write to us and we will reply within 24 hours.',
       email: 'Email',
       visit: 'Visit us',
       follow: 'Follow us',
@@ -291,7 +285,6 @@ export const strings = {
       espa: 'EU co-funded project (ESPA 2014–2020): read more',
       routes: 'Andros Routes Supporter 2025',
     },
-    reviewsFrom: { booking: 'via Booking.com', google: 'via Google' },
   },
 
   el: {
@@ -330,7 +323,6 @@ export const strings = {
     standard: 'Standard Διαμέρισμα',
     aptName: (code) => `${code} · Standard Διαμέρισμα`,
     lightbox: { close: 'Κλείσιμο συλλογής', prev: 'Προηγούμενη φωτογραφία', next: 'Επόμενη φωτογραφία', label: 'Συλλογή φωτογραφιών' },
-    carousel: { prev: 'Προηγούμενο', next: 'Επόμενο' },
     scroll: 'Κύλιση',
     home: {
       title: 'Aegean Seasons · Διαμερίσματα δίπλα στη θάλασσα, Άγιος Πέτρος Άνδρου',
@@ -388,10 +380,6 @@ export const strings = {
       ],
       amenEyebrow: 'Η διαμονή',
       amenTitle: 'Όλα όσα χρειάζεστε, <em>τίποτα περιττό</em>',
-      reviewsEyebrow: 'Οι επισκέπτες μας',
-      reviewsTitle: 'Ιστορίες από <em>τους επισκέπτες μας</em>',
-      galleryEyebrow: 'Συλλογή',
-      galleryTitle: 'Φως, πέτρα <em>&amp; θάλασσα</em>',
       locEyebrow: 'Τοποθεσία',
       locTitle: 'Κάτω Άγιος Πέτρος, <em>Άνδρος</em>',
       locText: [
@@ -408,7 +396,7 @@ export const strings = {
       guidesTitle: 'Τόσα πολλά για να δείτε, <em>να γευτείτε, να ζήσετε</em>',
       ctaEyebrow: 'Καλοκαίρι στην Άνδρο',
       ctaTitle: 'Το νησιώτικο καλοκαίρι σας <em>ξεκινά εδώ</em>',
-      ctaText: 'Ερωτήσεις για τα διαμερίσματα, την Άνδρο ή το πώς θα έρθετε; Γράψτε μας και θα σας απαντήσουμε εντός 24 ωρών.',
+      ctaText: 'Ερωτήσεις για τα διαμερίσματα, την Άνδρο ή το πώς θα έρθετε; Γράψτε μας.',
       emailUs: 'Στείλτε μας email',
     },
     facts: {
@@ -485,8 +473,8 @@ export const strings = {
       openMap: 'Άνοιγμα στους Χάρτες Google',
       others: 'Άλλα διαμερίσματα',
       askTitle: (code) => `Ερωτήσεις για το ${code};`,
-      askText: 'Γράψτε μας για το διαμέρισμα, τις ημερομηνίες σας ή οτιδήποτε άλλο. Απαντάμε εντός 24 ωρών.',
-      askLead: 'Θέλετε να μάθετε περισσότερα; Γράψτε μας και θα σας απαντήσουμε εντός 24 ωρών.',
+      askText: 'Γράψτε μας για το διαμέρισμα, τις ημερομηνίες σας ή οτιδήποτε άλλο.',
+      askLead: 'Θέλετε να μάθετε περισσότερα; Γράψτε μας.',
       ctaTitle: (code) => `Κάντε το ${code} <em>το καλοκαιρινό σας σπίτι</em>`,
     },
     apartmentsPage: {
@@ -539,10 +527,9 @@ export const strings = {
     contactPage: {
       title: 'Επικοινωνία · Aegean Seasons, Άνδρος',
       description:
-        'Επικοινωνία. Επικοινωνήστε μέσω email ή της φόρμας επικοινωνίας μας και θα σας απαντήσουμε εντός 24 ωρών.',
+        'Επικοινωνία. Επικοινωνήστε μαζί μας μέσω email ή της φόρμας επικοινωνίας.',
       eyebrow: 'Επικοινωνία',
       heading: 'Ας σχεδιάσουμε <em>το καλοκαίρι σας</em>',
-      lead: 'Για οτιδήποτε χρειαστείτε, γράψτε μας και θα σας απαντήσουμε εντός 24 ωρών.',
       email: 'Email',
       visit: 'Επισκεφθείτε μας',
       follow: 'Ακολουθήστε μας',
@@ -583,46 +570,5 @@ export const strings = {
       espa: 'Συγχρηματοδοτούμενο έργο ΕΣΠΑ 2014–2020: περισσότερα',
       routes: 'Υποστηρικτής Andros Routes 2025',
     },
-    reviewsFrom: { booking: 'μέσω Booking.com', google: 'μέσω Google' },
   },
 };
-
-// Guest reviews as published on the previous site (punctuation lightly tidied).
-export const reviews = [
-  {
-    name: 'Martina_moneta82',
-    country: { en: 'Italy', el: 'Ιταλία' },
-    source: 'booking',
-    text: {
-      en: 'The apartment is very spacious, cozy, clean and new. The owner was nice, kind and always available. Great location for touring the island.',
-      el: 'Το διαμέρισμα είναι πολύ ευρύχωρο, άνετο, καθαρό και καινούργιο. Ο ιδιοκτήτης ήταν ευγενικός και πάντα διαθέσιμος. Εξαιρετική τοποθεσία για περιήγηση στο νησί.',
-    },
-  },
-  {
-    name: 'Helen Phillips',
-    country: { en: 'Italy', el: 'Ιταλία' },
-    source: 'google',
-    text: {
-      en: 'Our weekend in Andros was simply delightful! The apartment was spacious, comfortable, and beautifully designed with care; every detail made us feel at home. The hospitality from the owner, Panagiotis, was top-notch: friendly, attentive, and always ready to assist. We left feeling refreshed and already dreaming of our next visit.',
-      el: 'Το Σαββατοκύριακό μας στην Άνδρο ήταν απλά απολαυστικό! Το διαμέρισμα ήταν ευρύχωρο, άνετο και όμορφα σχεδιασμένο με φροντίδα· κάθε λεπτομέρεια μας έκανε να νιώθουμε σαν στο σπίτι μας. Η φιλοξενία του ιδιοκτήτη, Παναγιώτη, ήταν κορυφαία: φιλικός, προσεκτικός και πάντα έτοιμος να βοηθήσει. Φύγαμε ανανεωμένοι και ήδη ονειρευόμαστε την επόμενη επίσκεψή μας.',
-    },
-  },
-  {
-    name: 'Alain',
-    country: { en: 'France', el: 'Γαλλία' },
-    source: 'booking',
-    text: {
-      en: 'The place is new, the rooms are big enough, the terrace is huge, the bed is super quality and the cleanliness is perfect. I will definitely stay again if I return to Andros.',
-      el: 'Το μέρος είναι καινούργιο, τα δωμάτια αρκετά μεγάλα, η βεράντα τεράστια, το κρεβάτι εξαιρετικής ποιότητας και η καθαριότητα τέλεια. Σίγουρα θα μείνω ξανά αν επιστρέψω στην Άνδρο.',
-    },
-  },
-  {
-    name: 'Giancarlo',
-    country: { en: 'Italy', el: 'Ιταλία' },
-    source: 'booking',
-    text: {
-      en: 'Brand new and clean, with everything you need for cooking, Nespresso machine included. The location is strategic to reach both Batsi and Gavrio in 10 minutes. The sea is right in front, just cross the road. Panos the owner is an exquisite, polite and extremely helpful person.',
-      el: 'Ολοκαίνουργια και καθαρή δομή με όλα όσα χρειάζεστε για μαγείρεμα, μαζί και μηχανή Nespresso. Η τοποθεσία είναι στρατηγική για να φτάσετε στο Μπατσί και στο Γαύριο σε 10 λεπτά. Η θάλασσα είναι ακριβώς μπροστά, απλά διασχίζετε τον δρόμο. Ο Πάνος, ο ιδιοκτήτης, είναι εκλεκτός, ευγενικός και εξαιρετικά εξυπηρετικός άνθρωπος.',
-    },
-  },
-];

@@ -392,33 +392,12 @@ main:focus { outline: none; }
   .amen-grid .icon { grid-row: auto; margin-bottom: 1rem; }
 }
 
-/* -------------------------------------------------------------- reviews */
-.reviews { position: relative; }
-.reviews__track {
-  display: grid; grid-auto-flow: column; grid-auto-columns: min(88%, 34rem); gap: clamp(1.2rem, 2vw, 2rem);
-  overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: .5rem;
-  margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter);
-}
-.reviews__track::-webkit-scrollbar { display: none; }
-.review { scroll-snap-align: start; display: flex; flex-direction: column; gap: 1.6rem; padding: clamp(1.8rem, 1.4rem + 1.5vw, 2.8rem); background: var(--paper); border-radius: var(--radius-lg); border: 1px solid var(--line); }
-.review__mark { width: 2.2rem; height: 2.2rem; color: var(--sky); }
-.review blockquote { flex: 1; font-family: var(--serif); font-weight: 300; font-size: clamp(1.15rem, 1rem + .5vw, 1.4rem); line-height: 1.5; color: var(--ink); }
-.review figcaption { display: grid; gap: .15rem; padding-top: 1.2rem; border-top: 1px solid var(--line); font-size: .88rem; }
-.review figcaption span { color: var(--stone-dark); }
-.carousel-nav { display: flex; gap: .6rem; margin-top: 2rem; }
-
-/* -------------------------------------------------------------- gallery mosaic */
-.mosaic { display: grid; grid-template-columns: repeat(2, 1fr); grid-auto-rows: clamp(150px, 26vw, 220px); grid-auto-flow: dense; gap: clamp(.5rem, 1vw, 1rem); }
+/* -------------------------------------------------------------- gallery thumbnails */
 .g-item { position: relative; display: block; overflow: hidden; border-radius: var(--radius); background: var(--sand); cursor: zoom-in; }
 .g-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease-out), filter .6s; }
 .g-item:hover img { transform: scale(1.05); }
 .g-item::after { content: ''; position: absolute; inset: 0; background: rgba(15,42,65,0); transition: background .5s; }
 .g-item:hover::after { background: rgba(15,42,65,.12); }
-.mosaic .g-tall { grid-row: span 2; }
-.mosaic .g-wide { grid-column: span 2; }
-@media (min-width: 900px) {
-  .mosaic { grid-template-columns: repeat(4, 1fr); grid-auto-rows: clamp(180px, 17vw, 280px); }
-}
 
 /* -------------------------------------------------------------- location & map */
 .location__grid { display: grid; gap: 3.5rem; align-items: center; }

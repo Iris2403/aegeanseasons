@@ -148,14 +148,6 @@
     });
   }
 
-  /* ------------------------------------------------ carousels (reviews) */
-  $$('[data-carousel]').forEach((c) => {
-    const track = $('[data-carousel-track]', c);
-    const step = () => (track.firstElementChild?.getBoundingClientRect().width || 300) + 24;
-    $('[data-carousel-prev]', c)?.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: reduceMotion ? 'auto' : 'smooth' }));
-    $('[data-carousel-next]', c)?.addEventListener('click', () => track.scrollBy({ left: step(), behavior: reduceMotion ? 'auto' : 'smooth' }));
-  });
-
   /* ------------------------------------------------ Google map: load on request only */
   $$('[data-map]').forEach((m) => {
     $('[data-map-load]', m)?.addEventListener('click', () => {

@@ -105,7 +105,7 @@ export function contactPage(lang) {
   const t = strings[lang];
   const c = t.contactPage;
   return [
-    pageHero({ lang, eyebrow: c.eyebrow, title: c.heading, lead: c.lead, image: 'property/whitewash', size: 'small' }),
+    pageHero({ lang, eyebrow: c.eyebrow, title: c.heading, image: 'property/whitewash', size: 'small' }),
     `<section class="section" aria-label="${c.eyebrow}">
       <div class="container contact">
         <div class="contact__info" data-reveal>

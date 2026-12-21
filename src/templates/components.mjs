@@ -1,5 +1,5 @@
 import { business, url } from '../content/site.mjs';
-import { strings, reviews } from '../content/strings.mjs';
+import { strings } from '../content/strings.mjs';
 import { img, icon, esc, caps, srcOf, imageInfo, plain } from './helpers.mjs';
 
 export const aptCode = (a, lang) => (lang === 'el' ? a.code.replace('D', 'Δ') : a.code);
@@ -92,25 +92,6 @@ export function mapEmbed(lang) {
         <button class="btn btn--solid" type="button" data-map-load>${icon('pin')} ${m.load}</button>
         <a class="link-arrow" href="${business.mapsUrl}" rel="noopener">${strings[lang].detail.openMap} ${icon('external')}</a>
         <p class="map__note">${m.note}</p>
-      </div>
-    </div>`;
-}
-
-export function reviewsBlock(lang) {
-  const t = strings[lang];
-  return `<div class="reviews" data-carousel>
-      <div class="reviews__track" data-carousel-track tabindex="0" role="region" aria-label="${plain(t.home.reviewsTitle)}">
-        ${reviews
-          .map((r) => `<figure class="review">
-            ${icon('quote', 'review__mark')}
-            <blockquote><p>${r.text[lang]}</p></blockquote>
-            <figcaption><strong>${r.name}</strong><span>${r.country[lang]} · ${t.reviewsFrom[r.source]}</span></figcaption>
-          </figure>`)
-          .join('')}
-      </div>
-      <div class="carousel-nav">
-        <button type="button" class="icon-btn" data-carousel-prev aria-label="${t.carousel.prev}">${icon('arrowLeft')}</button>
-        <button type="button" class="icon-btn" data-carousel-next aria-label="${t.carousel.next}">${icon('arrow')}</button>
       </div>
     </div>`;
 }
