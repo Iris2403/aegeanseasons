@@ -61,8 +61,9 @@ ${body}
 const navItems = (lang) => {
   const t = strings[lang].nav;
   return [
-    // "The Stay": the four apartments and the facilities, on one page
-    ['apartments', t.facilities, ['apartments', 'd1', 'd2', 'd3', 'd4']],
+    // "The Stay" is the home page
+    ['home', t.facilities, ['home']],
+    ['apartments', t.apartments, ['apartments', 'd1', 'd2', 'd3', 'd4']],
     ['andros', t.andros, ['andros', 'agios-petros', 'gavrio', 'batsi', 'korthi', 'chora', 'andros-routes']],
     ['contact', t.contact, ['contact']],
   ];
@@ -85,7 +86,7 @@ function header(page) {
   const links = navItems(lang).filter(([rid]) => rid !== 'contact')
     .map(([rid, label, group]) => `<li><a href="${url(rid, lang)}"${group.includes(id) ? ' aria-current="page"' : ''}>${label}</a></li>`)
     .join('');
-  const mobileLinks = [['home', t.nav.home, ['home']], ...navItems(lang)]
+  const mobileLinks = navItems(lang)
     .map(([rid, label, group], i) =>
       `<li style="--i:${i}"><a href="${url(rid, lang)}"${group.includes(id) ? ' aria-current="page"' : ''}><span class="menu__num">0${i + 1}</span>${label}</a></li>`)
     .join('');
@@ -134,9 +135,9 @@ function footer(page) {
           <div>
             <h2 class="eyebrow">${caps(f.stay)}</h2>
             <ul>
-              ${a('apartments', t.nav.facilities)}
+              ${a('apartments', t.nav.apartments)}
               ${['d1', 'd2', 'd3', 'd4'].map((d) => a(d, t.aptName(lang === 'el' ? d.toUpperCase().replace('D', 'Δ') : d.toUpperCase()))).join('')}
-              <li><a href="${url('apartments', lang)}#facilities">${t.facilitiesPage.eyebrow}</a></li>
+              <li><a href="${url('home', lang)}#facilities">${t.facilitiesPage.eyebrow}</a></li>
             </ul>
           </div>
           <div>

@@ -93,6 +93,8 @@ const apartmentLd = (a, lang) => ({
 });
 
 // --------------------------------------------------------- pages
+// First sentence: ends at . ! ? followed by a capital letter (so "49 τ.μ. στο" is not cut)
+const firstSentence = (p) => p.match(/^.*?[.!?](?=\s+[A-ZΑ-ΩΆΈΉΊΌΎΏ]|$)/s)?.[0] ?? p;
 const pages = [];
 for (const lang of LANGS) {
   const t = strings[lang];
@@ -105,15 +107,15 @@ for (const lang of LANGS) {
     jsonld: [lodging(lang)], headerTone: 'dark', render: () => home(lang, ctx) });
 
   pages.push({ ...base, id: 'apartments', title: t.apartmentsPage.title, description: t.apartmentsPage.description, image: 'property/facade',
-    jsonld: [crumbLd([homeCrumb, [t.nav.facilities, url('apartments', lang)]])], headerTone: 'dark', render: () => apartmentsPage(lang) });
+    jsonld: [crumbLd([homeCrumb, [t.nav.apartments, url('apartments', lang)]])], headerTone: 'dark', render: () => apartmentsPage(lang) });
 
   for (const a of apartments) {
     const code = aptCode(a, lang);
     pages.push({ ...base, id: a.id,
       title: `${code} · ${t.standard}, ${a.size} ${t.sqm} · Aegean Seasons, ${lang === 'el' ? 'Άνδρος' : 'Andros'}`,
-      description: `${code} – ${t.standard}, ${a.size} ${t.sqm}, ${t.floor[a.floor].toLowerCase()}, ${t.view[a.view].toLowerCase()}. ${t.guestsUpTo(a.guests)}. ${a.text[lang][1].split('. ')[0]}.`,
+      description: `${code} – ${t.standard}, ${a.size} ${t.sqm}, ${t.floor[a.floor].toLowerCase()}, ${t.view[a.view].toLowerCase()}. ${t.guestsUpTo(a.guests)}. ${firstSentence(a.text[lang][1])}`,
       image: a.cover,
-      jsonld: [apartmentLd(a, lang), crumbLd([homeCrumb, [t.nav.facilities, url('apartments', lang)], [code, url(a.id, lang)]])],
+      jsonld: [apartmentLd(a, lang), crumbLd([homeCrumb, [t.nav.apartments, url('apartments', lang)], [code, url(a.id, lang)]])],
       headerTone: 'light', render: () => apartmentPage(a, lang) });
   }
 

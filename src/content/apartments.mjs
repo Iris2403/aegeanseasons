@@ -30,6 +30,11 @@ export const apartments = [
       ['apartments/d1-06', { en: 'Accessible bathroom with walk-in shower and grab rails', el: 'Προσβάσιμο μπάνιο με ντουζιέρα δαπέδου και χειρολαβές' }],
       ['apartments/d1-07', { en: 'Outdoor dining beside the natural stone wall', el: 'Υπαίθριο τραπέζι δίπλα στον πέτρινο τοίχο' }],
     ],
+    // One-line summary for the apartment cards
+    teaser: {
+      en: 'At 55 square metres, D1 is our most generous apartment, designed around calm, comfort and ease.',
+      el: 'Με 55 τετραγωνικά μέτρα, το Δ1 είναι το πιο ευρύχωρο διαμέρισμά μας, σχεδιασμένο για άνεση, ηρεμία και λειτουργικότητα.',
+    },
     text: {
       en: [
         'At 55 square metres, D1 is our most generous apartment, designed around calm, comfort and ease. It is fully accessible: the kitchen counter and the bathroom are designed for guests with disabilities, so everyone can enjoy their stay without limits.',
@@ -67,6 +72,11 @@ export const apartments = [
       ['apartments/d2-07', { en: 'Vessel basin in the stone-toned bathroom', el: 'Νιπτήρας στο μπάνιο σε τόνους πέτρας' }],
       ['apartments/d2-08', { en: 'Bathroom with backlit round mirror', el: 'Μπάνιο με φωτιζόμενο στρογγυλό καθρέφτη' }],
     ],
+    // One-line summary for the apartment cards
+    teaser: {
+      en: 'A 49 m² ground-floor apartment, designed to combine comfort, calm and functionality.',
+      el: 'Διαμέρισμα 49 τ.μ. στο ισόγειο, σχεδιασμένο για να συνδυάζει άνεση, ηρεμία και λειτουργικότητα.',
+    },
     text: {
       en: [
         'D2 is a 49-square-metre ground-floor apartment, designed to combine comfort, calm and functionality, with every modern amenity you need for a holiday or a working stay.',
@@ -110,6 +120,11 @@ export const apartments = [
       ['apartments/d3-08', { en: 'Kitchenette with built-in oven', el: 'Κουζίνα με εντοιχισμένο φούρνο' }],
       ['apartments/d3-13', { en: 'Bathroom detail with round mirror', el: 'Λεπτομέρεια μπάνιου με στρογγυλό καθρέφτη' }],
     ],
+    // One-line summary for the apartment cards
+    teaser: {
+      en: 'Set on the first floor, D3 opens onto a spacious private balcony with an endless view of the Aegean.',
+      el: 'Στον 1ο όροφο, το Δ3 ανοίγει σε ένα ευρύχωρο ιδιωτικό μπαλκόνι με απέραντη θέα στο Αιγαίο.',
+    },
     text: {
       en: [
         'Set on the first floor, D3 opens onto a spacious private balcony with an endless view of the Aegean. Its 47 square metres are designed to combine comfort, calm and functionality.',
@@ -153,6 +168,11 @@ export const apartments = [
       ['apartments/d4-11', { en: 'Shower room in warm stone tones', el: 'Μπάνιο σε ζεστούς τόνους πέτρας' }],
       ['apartments/d4-12', { en: 'Vessel basin and wooden vanity', el: 'Νιπτήρας σε ξύλινο έπιπλο' }],
     ],
+    // One-line summary for the apartment cards
+    teaser: {
+      en: 'D4 sits on the first floor with a spacious private balcony and an endless view of the Aegean.',
+      el: 'Το Δ4 βρίσκεται στον 1ο όροφο, με ευρύχωρο ιδιωτικό μπαλκόνι και απέραντη θέα στο Αιγαίο.',
+    },
     text: {
       en: [
         'D4 sits on the first floor with a spacious private balcony and an endless view of the Aegean. Its 47 square metres are designed to combine comfort, calm and functionality, and it is the apartment with its own washing machine, ideal for longer stays.',

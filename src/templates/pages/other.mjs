@@ -1,4 +1,4 @@
-import { business, url } from '../../content/site.mjs';
+import { business, url, SITE_URL } from '../../content/site.mjs';
 import { strings } from '../../content/strings.mjs';
 import { img, icon, caps } from '../helpers.mjs';
 import {
@@ -118,8 +118,12 @@ export function contactPage(lang) {
             ${business.socials.map((s) => `<li><a href="${s.url}" rel="noopener" aria-label="${s.label}">${icon(s.id)}</a></li>`).join('')}
           </ul>
         </div>
-        <form class="contact__form" action="mailto:${business.email}" method="post" enctype="text/plain" data-contact-form data-to="${business.email}" data-subject="${c.subject}" data-reveal>
+        <form class="contact__form" action="${business.formEndpoint}" method="post" data-contact-form data-to="${business.email}" data-subject="${c.subject}" data-reveal>
           <h2 class="display-3">${c.formTitle}</h2>
+          <input type="hidden" name="_subject" value="${c.subject}">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_next" value="${SITE_URL}${url('contact', lang)}?sent=1">
+          <p class="field--trap" aria-hidden="true"><label>Leave empty <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></p>
           <div class="field">
             <label for="c-name">${c.name}</label>
             <input id="c-name" name="name" type="text" autocomplete="name" required>
@@ -132,8 +136,8 @@ export function contactPage(lang) {
             <label for="c-msg">${c.message}</label>
             <textarea id="c-msg" name="message" rows="6" required></textarea>
           </div>
-          <button class="btn btn--solid" type="submit">${c.send} ${icon('arrow')}</button>
-          <p class="fine">${c.formNote}</p>
+          <button class="btn btn--solid" type="submit" data-sending="${c.sending}">${c.send} ${icon('arrow')}</button>
+          <p class="form-status" role="status" aria-live="polite" data-form-status data-ok="${c.sent}" data-fail="${c.failed}"></p>
         </form>
       </div>
     </section>`,

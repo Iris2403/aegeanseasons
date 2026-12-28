@@ -10,6 +10,10 @@ export const business = {
   name: 'Aegean Seasons',
   legalName: 'Aegean Seasons Apartments',
   email: 'info@aegeanseasons.gr',
+  // The contact form sends through FormSubmit (formsubmit.co), which forwards
+  // each message to this address. The very first message triggers a one-time
+  // confirmation email from FormSubmit to info@: click its link to switch it on.
+  formEndpoint: 'https://formsubmit.co/info@aegeanseasons.gr',
   // Terms of stay are the same as on Booking.com: the "Terms of stay" button on
   // every apartment page opens the listing (empty it to hide the button).
   termsUrl: {
@@ -62,6 +66,6 @@ export const url = (id, lang) => routes[id][lang];
 // Old addresses that now live inside another page. The build writes a small
 // page at each one that forwards visitors (and search engines) to the new place.
 export const redirects = [
-  // Facilities is now a section of "The Stay" (the apartments page)
-  { from: { en: '/facilities/', el: '/el/paroches/' }, to: (lang) => url('apartments', lang) + '#facilities' },
+  // Facilities is now a section of "The Stay" (the home page)
+  { from: { en: '/facilities/', el: '/el/paroches/' }, to: (lang) => url('home', lang) + '#facilities' },
 ];

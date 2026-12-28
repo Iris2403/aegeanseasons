@@ -6,9 +6,7 @@ import {
   pageHero, sectionHead, ctaBanner, aptCode, aptMeta, galleryItem, lightbox, mapEmbed,
 } from '../components.mjs';
 
-const yes = '<span class="tick" aria-hidden="true">●</span>';
-
-// ------------------------------------------------------------ The Stay: apartments + facilities
+// ------------------------------------------------------------ overview
 export function apartmentsPage(lang) {
   const t = strings[lang];
   const p = t.apartmentsPage;
@@ -40,42 +38,9 @@ export function apartmentsPage(lang) {
     </article>`;
   }).join('');
 
-  const compare = `<section class="section section--sand" aria-labelledby="cmp-title">
-    <div class="container">
-      ${sectionHead({ eyebrow: t.facts.title, title: p.compare, id: 'cmp-title' })}
-      <div class="table-wrap" data-reveal tabindex="0" role="region" aria-labelledby="cmp-title">
-        <table class="compare">
-          <thead><tr><th scope="col"><span class="sr-only">${t.apartment}</span></th>${apartments.map((a) => `<th scope="col"><a href="${url(a.id, lang)}">${aptCode(a, lang)}</a></th>`).join('')}</tr></thead>
-          <tbody>
-            <tr><th scope="row">${t.facts.size}</th>${apartments.map((a) => `<td>${a.size} ${t.sqm}</td>`).join('')}</tr>
-            <tr><th scope="row">${t.facts.guests}</th>${apartments.map((a) => `<td>1–${a.guests}</td>`).join('')}</tr>
-            <tr><th scope="row">${t.facts.floor}</th>${apartments.map((a) => `<td>${t.floor[a.floor]}</td>`).join('')}</tr>
-            <tr><th scope="row">${t.facts.view}</th>${apartments.map((a) => `<td>${t.view[a.view]}</td>`).join('')}</tr>
-            <tr><th scope="row">${t.facts.outdoor}</th>${apartments.map((a) => `<td>${t.outdoor[a.outdoor]}</td>`).join('')}</tr>
-            <tr><th scope="row">${t.facts.beds}</th>${apartments.map((a) => `<td>${t.beds[a.beds]}</td>`).join('')}</tr>
-            <tr><th scope="row">${t.accessible}</th>${apartments.map((a) => `<td>${a.accessible ? yes + `<span class="sr-only">✓</span>` : '–'}</td>`).join('')}</tr>
-            <tr><th scope="row">${t.washer}</th>${apartments.map((a) => `<td>${a.washer ? yes + `<span class="sr-only">✓</span>` : '–'}</td>`).join('')}</tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </section>`;
-
-  const f = t.facilitiesPage;
-  const facilities = `<section class="section" id="facilities" aria-labelledby="fac-title">
-    <div class="container">
-      ${sectionHead({ eyebrow: f.eyebrow, title: f.heading, text: f.lead, id: 'fac-title' })}
-      <ul class="amen-grid amen-grid--light">
-        ${t.facilities.map(([ic, title, text], i) => `<li data-reveal style="--d:${i % 3}">${icon(ic, 'icon icon--lg')}<h3>${title}</h3><p>${text}</p></li>`).join('')}
-      </ul>
-    </div>
-  </section>`;
-
   return [
     pageHero({ lang, eyebrow: p.eyebrow, title: p.heading, lead: p.lead, image: 'property/facade', alt: '', size: 'medium' }),
     `<section class="section" aria-label="${t.nav.apartments}"><div class="container apt-rows">${rows}</div></section>`,
-    compare,
-    facilities,
     ctaBanner({ lang, eyebrow: t.home.ctaEyebrow, title: t.home.ctaTitle, text: t.home.ctaText }),
   ].join('\n');
 }
@@ -121,7 +86,7 @@ export function apartmentPage(a, lang) {
       <header class="apt-title">
         <nav class="crumbs crumbs--dark" aria-label="Breadcrumb"><ol>
           <li><a href="${url('home', lang)}">${t.nav.home}</a></li>
-          <li><a href="${url('apartments', lang)}">${t.nav.facilities}</a></li>
+          <li><a href="${url('apartments', lang)}">${t.nav.apartments}</a></li>
           <li><span aria-current="page">${code}</span></li>
         </ol></nav>
         <p class="eyebrow">${caps(aptMeta(a, lang))}${a.accessible ? ' · ' + caps(t.accessible) : ''}</p>

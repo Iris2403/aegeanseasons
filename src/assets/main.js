@@ -164,13 +164,46 @@
   });
 
   /* ------------------------------------------------ contact form: compose an email */
+  /* Sends in the background (FormSubmit's AJAX endpoint) and reports back on
+     the page. Without JavaScript the form posts normally and returns here. */
   $$('[data-contact-form]').forEach((form) => {
-    form.addEventListener('submit', (e) => {
+    const status = $('[data-form-status]', form);
+    const button = $('button[type="submit"]', form);
+    const say = (ok) => {
+      status.className = 'form-status ' + (ok ? 'is-ok' : 'is-error');
+      status.textContent = ok ? status.dataset.ok : status.dataset.fail + ' ';
+      if (!ok) {
+        const a = document.createElement('a');
+        a.href = `mailto:${form.dataset.to}`; a.textContent = form.dataset.to;
+        status.append(a, '.');
+      }
+    };
+    if (new URLSearchParams(location.search).has('sent')) say(true);
+    form.addEventListener('submit', async (e) => {
       if (!form.checkValidity()) return;
       e.preventDefault();
-      const d = new FormData(form);
-      const bodyText = `${d.get('message')}\n\n— ${d.get('name')}\n${d.get('email')}`;
-      window.location.href = `mailto:${form.dataset.to}?subject=${encodeURIComponent(form.dataset.subject + ' · ' + d.get('name'))}&body=${encodeURIComponent(bodyText)}`;
+      const label = button.innerHTML;
+      button.disabled = true;
+      button.textContent = button.dataset.sending;
+      const data = Object.fromEntries(new FormData(form));
+      data._subject = `${form.dataset.subject} · ${data.name}`;
+      data._replyto = data.email;
+      try {
+        const res = await fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(data),
+        });
+        const json = await res.json().catch(() => ({}));
+        const ok = res.ok && String(json.success) === 'true';
+        say(ok);
+        if (ok) form.reset();
+      } catch {
+        say(false);
+      } finally {
+        button.disabled = false;
+        button.innerHTML = label;
+      }
     });
   });
 })();

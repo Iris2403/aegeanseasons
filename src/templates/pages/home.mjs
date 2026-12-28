@@ -87,14 +87,10 @@ export function home(lang, ctx) {
     </div>
   </section>`;
 
-  const amenities = `<section class="section section--deep amen" aria-labelledby="amen-title">
+  // The facilities: the one place on the site that lists them
+  const amenities = `<section class="section section--deep amen" id="facilities" aria-labelledby="amen-title">
     <div class="container">
-      <div class="split-head">
-        ${sectionHead({ eyebrow: h.amenEyebrow, title: h.amenTitle, id: 'amen-title' })}
-        <div class="split-head__aside" data-reveal>
-          <a class="link-arrow" href="${url('apartments', lang)}#facilities">${t.facilitiesPage.heading.replace(/<[^>]+>/g, '')} ${icon('arrow')}</a>
-        </div>
-      </div>
+      ${sectionHead({ eyebrow: h.amenEyebrow, title: h.amenTitle, id: 'amen-title' })}
       <ul class="amen-grid">
         ${t.facilities.map(([ic, title, text], i) => `<li data-reveal style="--d:${i % 3}">${icon(ic, 'icon icon--lg')}<h3>${title}</h3><p>${text}</p></li>`).join('')}
       </ul>
