@@ -81,7 +81,7 @@ const crumbLd = (items) => ({
 const apartmentLd = (a, lang) => ({
   '@context': 'https://schema.org',
   '@type': 'Apartment',
-  name: `Aegean Seasons ${aptCode(a, lang)} ${strings[lang].standard}`,
+  name: `Aegean Seasons ${aptCode(a, lang)} ${strings[lang].category[a.category]}`,
   url: SITE_URL + url(a.id, lang),
   description: a.text[lang][0],
   image: a.gallery.slice(0, 5).map(([k]) => SITE_URL + srcOf(k, 1800)),
@@ -112,8 +112,8 @@ for (const lang of LANGS) {
   for (const a of apartments) {
     const code = aptCode(a, lang);
     pages.push({ ...base, id: a.id,
-      title: `${code} · ${t.standard}, ${a.size} ${t.sqm} · Aegean Seasons, ${lang === 'el' ? 'Άνδρος' : 'Andros'}`,
-      description: `${code} – ${t.standard}, ${a.size} ${t.sqm}, ${t.floor[a.floor].toLowerCase()}, ${t.view[a.view].toLowerCase()}. ${t.guestsUpTo(a.guests)}. ${firstSentence(a.text[lang][1])}`,
+      title: `${code} · ${t.category[a.category]}, ${a.size} ${t.sqm} · Aegean Seasons, ${lang === 'el' ? 'Άνδρος' : 'Andros'}`,
+      description: `${code} – ${t.category[a.category]}, ${a.size} ${t.sqm}, ${t.floor[a.floor].toLowerCase()}, ${t.view[a.view].toLowerCase()}. ${t.guestsUpTo(a.guests)}. ${firstSentence(a.text[lang][1])}`,
       image: a.cover,
       jsonld: [apartmentLd(a, lang), crumbLd([homeCrumb, [t.nav.apartments, url('apartments', lang)], [code, url(a.id, lang)]])],
       headerTone: 'light', render: () => apartmentPage(a, lang) });

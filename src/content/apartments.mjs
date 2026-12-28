@@ -11,6 +11,7 @@ const sharedAmenities = {
 export const apartments = [
   {
     id: 'd1',
+    category: 'standard',
     code: 'D1',
     size: 55,
     floor: 'ground',
@@ -25,7 +26,7 @@ export const apartments = [
       ['apartments/d1-04', { en: 'Living and dining area of D1 with blue-framed French doors', el: 'Καθιστικό και τραπεζαρία του Δ1 με μπλε μπαλκονόπορτες' }],
       ['apartments/d1-01', { en: 'Private terrace of D1 with dining table and blue shutters', el: 'Ιδιωτική βεράντα του Δ1 με τραπέζι και μπλε παντζούρια' }],
       ['apartments/d1-03', { en: 'Open-plan living room with timber-beamed ceiling', el: 'Ενιαίο σαλόνι με ξύλινη οροφή' }],
-      ['apartments/d1-05', { en: 'Bedroom with anatomical beds and linen curtains', el: 'Υπνοδωμάτιο με ανατομικά κρεβάτια και λινές κουρτίνες' }],
+      ['apartments/d1-05', { en: 'Bedroom with ergonomic beds and linen curtains', el: 'Υπνοδωμάτιο με ανατομικά κρεβάτια και λινές κουρτίνες' }],
       ['apartments/d1-02', { en: 'Fully equipped kitchen with accessible counter', el: 'Πλήρως εξοπλισμένη κουζίνα με προσβάσιμο πάγκο' }],
       ['apartments/d1-06', { en: 'Accessible bathroom with walk-in shower and grab rails', el: 'Προσβάσιμο μπάνιο με ντουζιέρα δαπέδου και χειρολαβές' }],
       ['apartments/d1-07', { en: 'Outdoor dining beside the natural stone wall', el: 'Υπαίθριο τραπέζι δίπλα στον πέτρινο τοίχο' }],
@@ -37,13 +38,13 @@ export const apartments = [
     },
     text: {
       en: [
-        'At 55 square metres, D1 is our most generous apartment, designed around calm, comfort and ease. It is fully accessible: the kitchen counter and the bathroom are designed for guests with disabilities, so everyone can enjoy their stay without limits.',
-        'Two single anatomical beds can be joined into a king-size bed, and the spacious three-seat sofa converts easily into a comfortable extra bed. A heating and cooling system adapts the space to every season.',
+        'At 55 square metres, D1 is our most generous apartment, designed around calm, comfort and ease. It is accessible: the kitchen counter and the bathroom are designed for guests with disabilities.',
+        'Two single ergonomic beds can be joined into a king-size bed, and the spacious three-seat sofa converts easily into a comfortable extra bed. A heating and cooling system adapts the space to every season.',
         'The kitchen, with cooking counter, dining table, refrigerator, oven and hob, is ready for your own island feasts, with filter and espresso coffee makers, toaster and kettle for every moment of the day.',
         'Outside, a table and chairs wait on your private terrace for the first coffee of the morning. Inside, a 43-inch TV monitor streams YouTube and ERTFLIX, and a fully equipped workspace with fast Wi-Fi keeps you connected.',
       ],
       el: [
-        'Με 55 τετραγωνικά μέτρα, το Δ1 είναι το πιο ευρύχωρο διαμέρισμά μας, σχεδιασμένο για να συνδυάζει άνεση, ηρεμία και λειτουργικότητα. Είναι πλήρως προσβάσιμο σε ΑμεΑ: ο πάγκος της κουζίνας και το μπάνιο είναι σχεδιασμένα ώστε κάθε επισκέπτης να απολαμβάνει τη διαμονή του χωρίς περιορισμούς.',
+        'Με 55 τετραγωνικά μέτρα, το Δ1 είναι το πιο ευρύχωρο διαμέρισμά μας, σχεδιασμένο για να συνδυάζει άνεση, ηρεμία και λειτουργικότητα. Είναι προσβάσιμο σε ΑμεΑ: ο πάγκος της κουζίνας και το μπάνιο είναι σχεδιασμένα για επισκέπτες με αναπηρία.',
         'Τα δύο μονά ανατομικά κρεβάτια ενώνονται σε ένα king-size, ενώ ο ευρύχωρος τριθέσιος καναπές μετατρέπεται εύκολα σε άνετο επιπλέον κρεβάτι. Το σύστημα ψύξης-θέρμανσης προσαρμόζεται στις ανάγκες σας κάθε εποχή του χρόνου.',
         'Η κουζίνα, με πάγκο μαγειρικής, τραπέζι, ψυγείο, φούρνο και εστίες, είναι έτοιμη να φιλοξενήσει τις γαστρονομικές σας δημιουργίες, με καφετιέρα φίλτρου και espresso, τοστιέρα και βραστήρα για κάθε στιγμή της ημέρας.',
         'Στην ιδιωτική σας βεράντα, τραπέζι και καρέκλες σας περιμένουν για τον πρωινό καφέ. Μέσα, μια TV-monitor 43 ιντσών για YouTube και ERTFLIX και ένας πλήρως εξοπλισμένος χώρος εργασίας με γρήγορο Wi-Fi.',
@@ -52,6 +53,7 @@ export const apartments = [
   },
   {
     id: 'd2',
+    category: 'standard',
     code: 'D2',
     size: 49,
     floor: 'ground',
@@ -64,7 +66,7 @@ export const apartments = [
     card: 'apartments/d2-01',
     gallery: [
       ['apartments/d2-01', { en: 'Bright living room of D2 with dining table and workspace', el: 'Φωτεινό σαλόνι του Δ2 με τραπεζαρία και χώρο εργασίας' }],
-      ['apartments/d2-06', { en: 'Bedroom with double anatomical bed and built-in wardrobe', el: 'Υπνοδωμάτιο με διπλό ανατομικό κρεβάτι και ντουλάπα' }],
+      ['apartments/d2-06', { en: 'Bedroom with double ergonomic bed and built-in wardrobe', el: 'Υπνοδωμάτιο με διπλό ανατομικό κρεβάτι και ντουλάπα' }],
       ['apartments/d2-03', { en: 'View from the bedroom towards the living area', el: 'Θέα από το υπνοδωμάτιο προς το καθιστικό' }],
       ['apartments/d2-02', { en: 'Modern kitchen in soft grey tones', el: 'Μοντέρνα κουζίνα σε απαλούς γκρι τόνους' }],
       ['apartments/d2-05', { en: 'Calm bedroom under the timber ceiling', el: 'Ήρεμο υπνοδωμάτιο κάτω από την ξύλινη οροφή' }],
@@ -80,7 +82,7 @@ export const apartments = [
     text: {
       en: [
         'D2 is a 49-square-metre ground-floor apartment, designed to combine comfort, calm and functionality, with every modern amenity you need for a holiday or a working stay.',
-        'A double anatomical bed promises deep, restful sleep, while the spacious three-seat sofa converts easily into a comfortable bed for two more guests. Heating and cooling adapt the space to every season.',
+        'A double ergonomic bed promises deep, restful sleep, while the spacious three-seat sofa converts easily into a comfortable bed for two more guests. Heating and cooling adapt the space to every season.',
         'The kitchen, with cooking counter, dining table, refrigerator, oven and hob, is ready for your own creations, with filter and espresso coffee makers, toaster and kettle at hand.',
         'Step outside to your own terrace with table and chairs, ideal for slow breakfasts. Inside, a 43-inch TV monitor, a fully equipped workspace and Wi-Fi for a fast, reliable connection.',
       ],
@@ -94,6 +96,7 @@ export const apartments = [
   },
   {
     id: 'd3',
+    category: 'superior',
     code: 'D3',
     size: 47,
     floor: 'first',
@@ -128,7 +131,7 @@ export const apartments = [
     text: {
       en: [
         'Set on the first floor, D3 opens onto a spacious private balcony with an endless view of the Aegean. Its 47 square metres are designed to combine comfort, calm and functionality.',
-        'A double anatomical bed ensures peaceful, restful sleep; the three-seat sofa converts easily into a comfortable bed. Heating and cooling adapt the space to every season.',
+        'A double ergonomic bed ensures peaceful, restful sleep; the three-seat sofa converts easily into a comfortable bed. Heating and cooling adapt the space to every season.',
         'The kitchen, with cooking counter, dining table, refrigerator, oven and hob, is ready for your culinary creations, with filter and espresso coffee makers, toaster and kettle.',
         'On the balcony, a table and chairs are made for coffee with a view of the sea. Inside, a 43-inch TV monitor, a fully equipped workspace and fast Wi-Fi.',
       ],
@@ -142,6 +145,7 @@ export const apartments = [
   },
   {
     id: 'd4',
+    category: 'superior',
     code: 'D4',
     size: 47,
     floor: 'first',
@@ -176,7 +180,7 @@ export const apartments = [
     text: {
       en: [
         'D4 sits on the first floor with a spacious private balcony and an endless view of the Aegean. Its 47 square metres are designed to combine comfort, calm and functionality, and it is the apartment with its own washing machine, ideal for longer stays.',
-        'A double anatomical bed ensures peaceful, restful sleep; the three-seat sofa converts easily into a comfortable extra bed. Heating and cooling adapt the space to every season.',
+        'A double ergonomic bed ensures peaceful, restful sleep; the three-seat sofa converts easily into a comfortable extra bed. Heating and cooling adapt the space to every season.',
         'The kitchen, with cooking counter, dining table, refrigerator, oven and hob, is ready for your culinary creations, with filter and espresso coffee makers, toaster and kettle.',
         'On the balcony, a table and chairs are made for coffee with a view of the sea. Inside, a 43-inch TV monitor, a fully equipped workspace and fast Wi-Fi.',
       ],

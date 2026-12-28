@@ -87,16 +87,6 @@ export function home(lang, ctx) {
     </div>
   </section>`;
 
-  // The facilities: the one place on the site that lists them
-  const amenities = `<section class="section section--deep amen" id="facilities" aria-labelledby="amen-title">
-    <div class="container">
-      ${sectionHead({ eyebrow: h.amenEyebrow, title: h.amenTitle, id: 'amen-title' })}
-      <ul class="amen-grid">
-        ${t.facilities.map(([ic, title, text], i) => `<li data-reveal style="--d:${i % 3}">${icon(ic, 'icon icon--lg')}<h3>${title}</h3><p>${text}</p></li>`).join('')}
-      </ul>
-    </div>
-  </section>`;
-
   const location = `<section class="section section--sand location" aria-labelledby="loc-title">
     <div class="container location__grid">
       <div class="location__copy">
@@ -124,5 +114,5 @@ export function home(lang, ctx) {
 
   const cta = ctaBanner({ lang, eyebrow: h.ctaEyebrow, title: h.ctaTitle, text: h.ctaText });
 
-  return [hero, intro, apts, experience, amenities, location, guides, cta].join('\n');
+  return [hero, intro, apts, experience, location, guides, cta].join('\n');
 }

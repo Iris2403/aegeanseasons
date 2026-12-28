@@ -66,6 +66,6 @@ export const url = (id, lang) => routes[id][lang];
 // Old addresses that now live inside another page. The build writes a small
 // page at each one that forwards visitors (and search engines) to the new place.
 export const redirects = [
-  // Facilities is now a section of "The Stay" (the home page)
-  { from: { en: '/facilities/', el: '/el/paroches/' }, to: (lang) => url('home', lang) + '#facilities' },
+  // Facilities is now a section of the Apartments page
+  { from: { en: '/facilities/', el: '/el/paroches/' }, to: (lang) => url('apartments', lang) + '#facilities' },
 ];

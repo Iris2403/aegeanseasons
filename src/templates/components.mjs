@@ -35,7 +35,7 @@ export function apartmentCard(a, lang, { sizes = '(min-width: 900px) 46vw, 92vw'
         </div>
         <div class="apt-card__body">
           <p class="eyebrow">${caps(aptMeta(a, lang))}</p>
-          <h3 class="apt-card__title">${code} <em>${t.standard}</em></h3>
+          <h3 class="apt-card__title">${code} <em>${t.category[a.category]}</em></h3>
           <p class="apt-card__text">${a.teaser[lang]}</p>
           <ul class="chips">${chips.map(([ic, l]) => `<li>${ic}${l}</li>`).join('')}</ul>
           <div class="apt-card__foot">

@@ -544,9 +544,9 @@ main:focus { outline: none; }
 
 /* -------------------------------------------------------------- article (guides) */
 .article__grid { display: grid; gap: 4rem; }
-.prose--article { max-width: 44rem; font-size: 1.06rem; line-height: 1.8; }
-.prose--article > p:first-child::first-letter { float: left; font-family: var(--serif); font-weight: 300; font-size: 4.6em; line-height: .82; margin: .06em .1em 0 0; color: var(--aegean); }
-.prose--article h2 { margin-top: 2.4em; color: var(--ink); }
+.prose--article { max-width: 42rem; font-size: .96rem; line-height: 1.75; }
+.prose--article > p:first-child::first-letter { float: left; font-family: var(--serif); font-weight: 300; font-size: 4.2em; line-height: .82; margin: .06em .1em 0 0; color: var(--aegean); }
+.prose--article h2 { margin-top: 2.2em; color: var(--ink); font-size: clamp(1.45rem, 1.25rem + .8vw, 1.85rem); }
 .prose--article h2 + p { margin-top: .9em; }
 .article__figure { margin-block: 2.6rem !important; }
 .article__figure .g-item { border-radius: var(--radius); aspect-ratio: 3 / 2; }

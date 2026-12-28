@@ -1,6 +1,8 @@
 import { business, routes, url, SITE_URL } from '../content/site.mjs';
 import { strings } from '../content/strings.mjs';
 import { esc, plain, icon, logo, srcOf, caps } from './helpers.mjs';
+import { apartments } from '../content/apartments.mjs';
+import { aptCode } from './components.mjs';
 
 const YEAR = new Date().getFullYear();
 
@@ -136,8 +138,8 @@ function footer(page) {
             <h2 class="eyebrow">${caps(f.stay)}</h2>
             <ul>
               ${a('apartments', t.nav.apartments)}
-              ${['d1', 'd2', 'd3', 'd4'].map((d) => a(d, t.aptName(lang === 'el' ? d.toUpperCase().replace('D', 'Δ') : d.toUpperCase()))).join('')}
-              <li><a href="${url('home', lang)}#facilities">${t.facilitiesPage.eyebrow}</a></li>
+              ${apartments.map((x) => a(x.id, `${aptCode(x, lang)} · ${t.category[x.category]}`)).join('')}
+              <li><a href="${url('apartments', lang)}#facilities">${t.facilitiesPage.eyebrow}</a></li>
             </ul>
           </div>
           <div>

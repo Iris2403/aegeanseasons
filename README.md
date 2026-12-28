@@ -78,15 +78,15 @@ To add a photo, drop it in `src/photos/<folder>/` and refer to it as `'<folder>/
   supporter badge.
 * **URLs:** every English (`/our-apartments/d1-standard-apartment/`) and Greek
   (`/el/ta-diamerismata-mas/d1-standard-diamerisma/`) address. The old Facilities pages
-  (`/facilities/`, `/el/paroches/`) forward to the Facilities section of the home page.
+  (`/facilities/`, `/el/paroches/`) forward to the Facilities section of the Apartments page.
 
 ## What works differently
 
 * **No online booking:** the site has no booking forms, booking buttons, prices, season or opening hours.
   Guests get in touch by email or the contact form. Each apartment page has a "Questions about D1?" card;
   its "Terms of stay" button opens the Booking.com listing (`termsUrl` in `src/content/site.mjs`).
-* **Tabs:** The Stay (the home page, which also lists the facilities), Apartments (`/our-apartments/`) and
-  Andros. Each apartment keeps its own page to send to guests.
+* **Tabs:** The Stay (the home page), Apartments (`/our-apartments/`, with the facilities below the four
+  apartments) and Andros. Each apartment keeps its own page to send to guests.
 
 * **Contact form:** the old form posted to WordPress. The new one sends through FormSubmit (formsubmit.co),
   which emails each message to info@aegeanseasons.gr with the visitor's address as reply-to. The first
@@ -94,6 +94,16 @@ To add a photo, drop it in `src/photos/<folder>/` and refer to it as `'<folder>/
   The endpoint is `formEndpoint` in `src/content/site.mjs`.
 * **Google Map:** loads only when a visitor asks for it. The site sets no cookies and loads no third-party
   content by default, so the old cookie banner was removed. Revisit this if you add analytics.
+
+## Pending (waiting on the owners)
+
+* **Privacy policy:** to be rewritten from scratch. The current text comes from the old site and does not
+  mention the contact form's service (FormSubmit).
+* **Terms of stay:** our own terms are on the way. Until then the "Terms of stay" button on each apartment
+  page opens the Booking.com listing (`termsUrl` in `src/content/site.mjs`).
+* **Cover photo:** the home page hero will probably change to a photo of the property.
+* **Footer registration numbers:** G.E.MI. and MHTE numbers, and their translations, still to be confirmed
+  (`footer.reg` in `src/content/strings.mjs`).
 
 ## SEO & accessibility
 

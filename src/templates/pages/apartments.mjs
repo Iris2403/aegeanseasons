@@ -21,7 +21,7 @@ export function apartmentsPage(lang) {
       </div>
       <div class="apt-row__copy" data-reveal>
         <p class="eyebrow">${caps(aptMeta(a, lang))}</p>
-        <h2 class="display-2" id="row-${a.id}"><span class="apt-row__code">${code}</span> <em>${t.standard}</em></h2>
+        <h2 class="display-2" id="row-${a.id}"><span class="apt-row__code">${code}</span> <em>${t.category[a.category]}</em></h2>
         <p>${a.text[lang][0]}</p>
         <ul class="chips">
           <li>${icon('size')}${a.size} ${t.sqm}</li>
@@ -38,9 +38,20 @@ export function apartmentsPage(lang) {
     </article>`;
   }).join('');
 
+  // The facilities: the one place on the site that lists them
+  const amenities = `<section class="section section--deep amen" id="facilities" aria-labelledby="amen-title">
+    <div class="container">
+      ${sectionHead({ eyebrow: t.home.amenEyebrow, title: t.home.amenTitle, id: 'amen-title' })}
+      <ul class="amen-grid">
+        ${t.facilities.map(([ic, title, text], i) => `<li data-reveal style="--d:${i % 3}">${icon(ic, 'icon icon--lg')}<h3>${title}</h3><p>${text}</p></li>`).join('')}
+      </ul>
+    </div>
+  </section>`;
+
   return [
     pageHero({ lang, eyebrow: p.eyebrow, title: p.heading, lead: p.lead, image: 'property/facade', alt: '', size: 'medium' }),
     `<section class="section" aria-label="${t.nav.apartments}"><div class="container apt-rows">${rows}</div></section>`,
+    amenities,
     ctaBanner({ lang, eyebrow: t.home.ctaEyebrow, title: t.home.ctaTitle, text: t.home.ctaText }),
   ].join('\n');
 }
@@ -90,7 +101,7 @@ export function apartmentPage(a, lang) {
           <li><span aria-current="page">${code}</span></li>
         </ol></nav>
         <p class="eyebrow">${caps(aptMeta(a, lang))}${a.accessible ? ' · ' + caps(t.accessible) : ''}</p>
-        <h1 class="display-1">${code} <em>${t.standard}</em></h1>
+        <h1 class="display-1">${code} <em>${t.category[a.category]}</em></h1>
         <ul class="key-facts">
           <li>${icon('size')}<span>${a.size} ${t.sqm}</span></li>
           <li>${icon('users')}<span>${t.guestsUpTo(a.guests)}</span></li>
@@ -141,7 +152,6 @@ export function apartmentPage(a, lang) {
         <p class="ask-card__contact">${icon('mail')}<a href="mailto:${business.email}?subject=${encodeURIComponent(code)}">${business.email}</a></p>
         ${business.termsUrl?.[lang] ? `<div class="ask-card__terms">
           <a class="btn btn--ghost btn--block" href="${business.termsUrl[lang]}" rel="noopener" target="_blank">${t.terms} ${icon('external')}</a>
-          <p class="fine">${t.termsNote}</p>
         </div>` : ''}
       </div>
     </aside>
@@ -154,7 +164,7 @@ export function apartmentPage(a, lang) {
         ${others.map((o, i) => `<a class="mini-card" href="${url(o.id, lang)}" data-reveal style="--d:${i}">
           <div class="mini-card__media">${img(o.card, { alt: '', sizes: '(min-width: 900px) 30vw, 80vw' })}</div>
           <p class="eyebrow">${caps(aptMeta(o, lang))}</p>
-          <h3 class="mini-card__title">${aptCode(o, lang)} <em>${t.standard}</em></h3>
+          <h3 class="mini-card__title">${aptCode(o, lang)} <em>${t.category[o.category]}</em></h3>
           <p class="mini-card__meta">${o.size} ${t.sqm} · ${t.guestsUpTo(o.guests)}</p>
         </a>`).join('')}
       </div>
